@@ -1,0 +1,9 @@
+- title: Abliteration without redistributing the model
+  note: Original write-up
+  url: https://www.msuiche.com/posts/autoresearch-abliteration-without-redistributing-the-model/
+- title: Sticky refusals & the quantisation cliff
+  note: Follow-up
+  url: https://www.msuiche.com/posts/autoresearch-sticky-refusals-free-speculative-decoding-and-the-invisible-quantisation-cliff/
+- title: Inkling on 2× DGX Spark
+  note: Deployment write-up
+  url: https://www.msuiche.com/posts/inkling-on-two-dgx-sparks-the-only-vllm-lane-and-the-two-walls-behind-it/

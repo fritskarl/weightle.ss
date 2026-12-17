@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="328 159 653 935">
+  <defs>
+    <linearGradient id="plume" gradientUnits="userSpaceOnUse" x1="352" y1="634" x2="965" y2="775">
+      <stop stop-color="#084cbd"/>
+      <stop offset=".36" stop-color="#0986df"/>
+      <stop offset=".7" stop-color="#51bf9f"/>
+      <stop offset="1" stop-color="#28ad50"/>
+    </linearGradient>
+    <linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="445" y1="365" x2="901" y2="234">
+      <stop stop-color="#155bcb"/>
+      <stop offset=".26" stop-color="#089ae7"/>
+      <stop offset=".76" stop-color="#77debd"/>
+      <stop offset="1" stop-color="#63d684"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="371" y1="820" x2="907" y2="1010">
+      <stop stop-color="#0969da"/>
+      <stop offset=".62" stop-color="#0f9764"/>
+      <stop offset="1" stop-color="#1a9038"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="672" y1="519" x2="979" y2="425">
+      <stop stop-color="#9decbe"/>
+      <stop offset="1" stop-color="#25b650"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#plume)" fill-rule="evenodd" d="M328 973 423 507H490L531 335H606L644 230H709L753 159H887V230H951V382H981L943 522H883L846 662H771L732 802H658L623 902 430 981 388 1094H336L371 973ZM420 900 515 712 717 377 838 291 670 618Z"/>
+  <path fill="url(#tip)" d="M404 601 423 507H490L531 335H606L644 230H709L753 159H887V230H922Z"/>
+  <path fill="#054abe" d="M328 973 361 818 515 712 420 900 371 973Z"/>
+  <path fill="url(#edge)" d="M336 1094 371 973 420 900 670 618 969 382H981L943 522H883L846 662H771L732 802H658L623 902 430 981 388 1094Z"/>
+  <path fill="url(#fold)" d="M670 618 838 291 922 230H951V382H969Z"/>
+</svg>

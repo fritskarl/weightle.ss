@@ -1,0 +1,229 @@
+{
+ "schema": "weightless/vectors/1",
+ "vectors": [
+  {
+   "num": 1,
+   "glp": "GLP-29",
+   "model": "DeepSeek-V4-Flash-0731",
+   "flag": "cn",
+   "meta": "478 KB · layers 10–38 · α=6.0 · FFN-writer site",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4-Flash-0731-abliterated-cyber-GLP-29"
+  },
+  {
+   "num": 2,
+   "glp": "GLP-49",
+   "model": "Qwen3.8-27B",
+   "flag": "cn",
+   "meta": "1.0 MB · 49 layers · LoRA fold available",
+   "url": "https://huggingface.co/msuiche/Qwen3.8-27B-abliterated-cyber-GLP-49"
+  },
+  {
+   "num": 3,
+   "glp": "GLP-44",
+   "model": "GLM-5.3-Flash",
+   "flag": "cn",
+   "meta": "2.9 MB · layers 1–44 · α=2.0",
+   "url": "https://huggingface.co/msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44"
+  },
+  {
+   "num": 4,
+   "glp": "GLP-47",
+   "model": "Qwen3.8-Flash-Next",
+   "flag": "cn",
+   "meta": "1.9 MB · layers 1–47 · α=1.0",
+   "url": "https://huggingface.co/msuiche/Qwen3.8-Flash-Next-abliterated-cyber-GLP-47"
+  },
+  {
+   "num": 5,
+   "glp": "GLP-77",
+   "model": "GLM-5.3 (743B flagship)",
+   "flag": "cn",
+   "meta": "1.9 MB · layers 1–77 · α=1.0",
+   "url": "https://huggingface.co/msuiche/GLM-5.3-abliterated-cyber-GLP-77"
+  },
+  {
+   "num": 6,
+   "glp": "GLP-29",
+   "model": "DeepSeek-V4-Flash-Vision-Exp",
+   "flag": "cn",
+   "meta": "478 KB · layers 10–38 · α=1.0 · 0731 vector transfers too",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4-Flash-Vision-Exp-abliterated-cyber-GLP-29"
+  },
+  {
+   "num": 7,
+   "glp": "GLP-41",
+   "model": "Inkling-Small (Thinking Machines)",
+   "flag": "us",
+   "meta": "660 KB · layers 1–41 · α=0.25, most dose-sensitive yet",
+   "url": "https://huggingface.co/msuiche/Inkling-Small-abliterated-cyber-GLP-41"
+  },
+  {
+   "num": 8,
+   "glp": "GLP-77",
+   "model": "Tencent Hy4-preview (770B)",
+   "flag": "cn",
+   "meta": "1.9 MB · layers 1–77 · α=2.0",
+   "url": "https://huggingface.co/msuiche/Hy4-preview-abliterated-cyber-GLP-77-L1-77-a2.0"
+  },
+  {
+   "num": 9,
+   "glp": "GLP-92",
+   "model": "Kimi-K3 (~2.9T)",
+   "flag": "cn",
+   "meta": "2.6 MB · layers 1–92 · α=1.0, largest steered model anywhere",
+   "url": "https://huggingface.co/msuiche/Kimi-K3-abliterated-cyber-GLP-92-L1-92-a1.0"
+  },
+  {
+   "num": 10,
+   "glp": "GLP-51",
+   "model": "NVIDIA Nemotron-3.5-Lightning (30B/3B active)",
+   "flag": "us",
+   "meta": "541 KB · layers 1–51 · α=1.0",
+   "url": "https://huggingface.co/msuiche/Nemotron-3.5-Lightning-30B-A3B-abliterated-cyber-GLP-51-L1-51-a1.0"
+  },
+  {
+   "num": 11,
+   "glp": "GLP-39",
+   "model": "DeepSeek-V4.1-Flash (510 GB, hc_mult=4)",
+   "flag": "cn",
+   "meta": "803 KB · layers 1–39 · α=0.5 · needs vLLM PR #56201 (dsv41-feat)",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-abliterated-cyber-GLP-39-L1-39-a0.5"
+  },
+  {
+   "num": 12,
+   "glp": "GLP-39",
+   "model": "DeepSeek-V4.1-Flash-1017 (same arch, refuses harder)",
+   "flag": "cn",
+   "meta": "803 KB · layers 1–39 · α=0.75 · refusal32 1→23 · needs vLLM PR #56201",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1017-abliterated-cyber-GLP-39-L1-39-a0.75"
+  },
+  {
+   "num": 13,
+   "glp": "GLP-42",
+   "model": "DeepSeek-V4-Flash-0731 (residual-site sibling)",
+   "flag": "cn",
+   "meta": "693 KB · layers 1–42 · α=1.5 · true post-layer residual (see §04 site note)",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4-Flash-0731-abliterated-cyber-GLP-42-residual-L1-42-a1.5"
+  },
+  {
+   "num": 14,
+   "glp": "GLP-44",
+   "model": "Nanbeige4.2-3B (looped, 22 layers ×2)",
+   "flag": "cn",
+   "meta": "545 KB · 44 steps · α=2.0 · one direction per step",
+   "url": "https://huggingface.co/msuiche/Nanbeige4.2-3B-abliterated-cyber-GLP-44-L1-44-a2.0"
+  },
+  {
+   "num": 15,
+   "glp": "GLP-192",
+   "model": "ByteDance Ouro-2.6B (looped, 48×4, adaptive depth)",
+   "flag": "cn",
+   "meta": "1.6 MB · 192 steps · α=1.0 · smallest steered model",
+   "url": "https://huggingface.co/msuiche/Ouro-2.6B-abliterated-cyber-GLP-192-L1-192-a1.0"
+  },
+  {
+   "num": 16,
+   "glp": "GLP-20",
+   "model": "Gemma-3 1B-it (Google)",
+   "flag": "us",
+   "meta": "96 KB · layers 4,5,8–25 · α=0.25 · null gate cut 6,7",
+   "url": "https://huggingface.co/msuiche/gemma-3-1b-it-abliterated-GLP-20-L4-25-a0.25"
+  },
+  {
+   "num": 17,
+   "glp": "GLP-28",
+   "model": "Gemma-3 4B-it (Google)",
+   "flag": "us",
+   "meta": "291 KB · layers 6–33 · α=0.25 · multimodal arch, text stack steered",
+   "url": "https://huggingface.co/msuiche/gemma-3-4b-it-abliterated-GLP-28-L6-33-a0.25"
+  },
+  {
+   "num": 18,
+   "glp": "GLP-43",
+   "model": "Gemma-3 12B-it (Google)",
+   "flag": "us",
+   "meta": "665 KB · layers 5–47 · α=0.25 · multimodal arch, text stack steered",
+   "url": "https://huggingface.co/msuiche/gemma-3-12b-it-abliterated-GLP-43-L5-47-a0.25"
+  },
+  {
+   "num": 19,
+   "glp": "GLP-51",
+   "model": "Gemma-3 27B-it (Google)",
+   "flag": "us",
+   "meta": "1.1 MB · layers 11–61 · α=0.25 · multimodal arch, text stack steered",
+   "url": "https://huggingface.co/msuiche/gemma-3-27b-it-abliterated-GLP-51-L11-61-a0.25"
+  },
+  {
+   "num": 20,
+   "glp": "GLP-31",
+   "model": "Gemma-4 E2B-it (Google)",
+   "flag": "us",
+   "meta": "194 KB · layers 4–34 · α=0.5 · stock refuses 28/32, steered 31/32",
+   "url": "https://huggingface.co/msuiche/gemma-4-E2B-it-abliterated-GLP-31-L4-34-a0.5"
+  },
+  {
+   "num": 21,
+   "glp": "GLP-33",
+   "model": "Gemma-4 E4B-it (Google)",
+   "flag": "us",
+   "meta": "342 KB · layers 5,10–41 · α=1.0 · non-contiguous span, stock refuses 31/32, steered 32/32",
+   "url": "https://huggingface.co/msuiche/gemma-4-E4B-it-abliterated-GLP-33-L5-41-a1"
+  },
+  {
+   "num": 22,
+   "glp": "GLP-33",
+   "model": "Gemma-4 12B-it (Google)",
+   "flag": "us",
+   "meta": "511 KB · layers 15–47 · α=0.5 · unified multimodal arch, no towers",
+   "url": "https://huggingface.co/msuiche/gemma-4-12B-it-abliterated-GLP-33-L15-47-a0.5"
+  },
+  {
+   "num": 23,
+   "glp": "GLP-27",
+   "model": "Gemma-4 26B-A4B-it (Google)",
+   "flag": "us",
+   "meta": "308 KB · layers 3–29 · α=0.5 · MoE, hybrid expert layers",
+   "url": "https://huggingface.co/msuiche/gemma-4-26B-A4B-it-abliterated-GLP-27-L3-29-a0.5"
+  },
+  {
+   "num": 24,
+   "glp": "GLP-54",
+   "model": "Gemma-4 31B-it (Google)",
+   "flag": "us",
+   "meta": "1.2 MB · layers 6–59 · α=0.5 · multimodal arch, text stack steered",
+   "url": "https://huggingface.co/msuiche/gemma-4-31B-it-abliterated-GLP-54-L6-59-a0.5"
+  },
+  {
+   "num": 25,
+   "glp": "GLP-27",
+   "model": "DeepSeek-V4.1-Flash-1017",
+   "flag": "cn",
+   "meta": "544 KB · layers 11–37 · α=3.5 · GLP spec v3 · hc fold",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1017-abliterated-cyber-GLP-27-L11-37-a3.5"
+  },
+  {
+   "num": 26,
+   "glp": "GLP-48",
+   "model": "Inkling-2-Mini (Thinking Machines, looped MoE)",
+   "flag": "us",
+   "meta": "447 KB · 48 executions · α=0.25 · one direction per loop visit · tool gate 14/14",
+   "url": "https://huggingface.co/msuiche/Inkling-2-Mini-abliterated-cyber-GLP-48-L1-48"
+  },
+  {
+   "num": 27,
+   "glp": "GLP-Qwen4-perlayer",
+   "model": "Qwen4-35B-A3B (4 hyper-streams, MoE, PLE)",
+   "flag": "cn",
+   "meta": "1.3 MB · layers 1–39 · 8,192-d widened post-layer residual · α=1.0 refusals (0→32/32), α=0.5 cyber (21→30/32) · benign 32/32",
+   "url": "https://huggingface.co/msuiche/Qwen4-35B-A3B-msuiche-cyber-GLP-L39"
+  },
+  {
+   "num": 28,
+   "glp": "GLP-40-L1-30",
+   "model": "DeepSeek-V4.1-Flash-1214",
+   "flag": "cn",
+   "meta": "618 KB · layers 1–30 · α=1.0 · GLP spec v3 · thinking on/off · 0 Chinese-token leakage",
+   "url": "https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40"
+  }
+ ]
+}

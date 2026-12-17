@@ -1,0 +1,221 @@
+<section id="projects">
+  <div class="wrap">
+    <span class="kicker"><b>§ 02</b> &nbsp;featured projects</span>
+    <h2 class="display">Featured projects. <em>Built with GLP.</em></h2>
+    <p class="lede">Deployments and runtimes with native support for the
+      <a href="spec/">GLP format</a>,
+      currently <code>glp.spec_version = 3</code>.</p>
+    <div class="carousel-head" aria-label="Featured projects carousel controls">
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="projects-prev" type="button" aria-label="Previous project">←</button>
+        <button class="carousel-btn" id="projects-next" type="button" aria-label="Next project">→</button>
+        <span class="carousel-count" id="projects-count" aria-live="polite">01 / 05</span>
+      </div>
+      <span class="carousel-hint">drag or use the arrows — every card carries its repo stars</span>
+    </div>
+    <div class="cards project-cards" id="projects-track" tabindex="0" aria-label="Featured projects, horizontally scrollable">
+      <article class="card project-card" data-repo="christopherowen/spark-ds41f">
+        <div class="project-overview">
+          <div class="project-heading">
+            <span class="pill valid">● GLP v3 built in</span>
+            <span class="star-chip" data-stars="359" title="GitHub stars">★ 359</span>
+            <span class="project-number">01</span>
+          </div>
+          <h3><a class="project-owner" href="https://x.com/christopherowen" title="Christopher Owen on X">christopherowen</a><wbr>/spark-ds41f</h3>
+          <p class="project-tagline">The fastest local DeepSeek V4.1 inference project on DGX.</p>
+          <p class="project-description">Reproducible Docker/vLLM deployment, tuning, and benchmarks
+            for DeepSeek V4.1 Flash on three- or four-node DGX Spark fabrics. Built-in GLP support
+            serves msuiche’s <a href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1017-abliterated-cyber-GLP-27-L11-37-a3.5">544 KB GLP-27 vector</a>
+            (layers 11–37, α=3.5) with per-request steering beside the stock model.</p>
+          <div class="project-links">
+            <a class="button primary" href="https://github.com/christopherowen/spark-ds41f">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1017-abliterated-cyber-GLP-27-L11-37-a3.5">Model vector <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-benchmark" aria-label="LocalArena benchmark on four DGX Spark nodes">
+          <span class="benchmark-label">LocalArena bench · 4× DGX Spark · vLLM</span>
+          <div class="project-metrics">
+            <div class="project-metric">
+              <span class="metric-label">Generation</span>
+              <div><strong>95.9</strong> <span class="project-unit">tok/s</span></div>
+              <span class="metric-note">average of 12 contexts</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Prefill</span>
+              <div><strong>6,370</strong> <span class="project-unit">tok/s</span></div>
+              <span class="metric-note">average of 12 contexts</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Time to first token</span>
+              <div><strong>1.2</strong> <span class="project-unit">s</span></div>
+              <span class="metric-note">at 8K context</span>
+            </div>
+          </div>
+          <a class="benchmark-source" href="https://x.com/ivanfioravanti/status/2119387715967861237/photo/3">Benchmark by @ivanfioravanti · 8 Nov 2026 ↗</a>
+        </div>
+      </article>
+      <article class="card project-card" data-repo="othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE">
+        <div class="project-overview">
+          <div class="project-heading">
+            <span class="pill valid">● GLP-44 supported</span>
+            <span class="star-chip" data-stars="33" title="GitHub stars">★ 33</span>
+            <span class="project-number">02</span>
+          </div>
+          <h3><a class="project-owner" href="https://github.com/othexmr" title="othexmr on GitHub">othexmr</a><wbr>/RiNGSiDE</h3>
+          <p class="project-tagline">GLM-5.3-Flash NVFP4 on two or four DGX Sparks, cabled as a ring — no switch.</p>
+          <p class="project-description">A fully reproducible vLLM serving recipe for GLM-5.3-Flash NVFP4 on 2× or 4×
+            DGX Spark rings, with byte-for-byte patches, NCCL sources and measured benchmarks.
+            An optional weightless lane serves msuiche’s <a href="https://huggingface.co/msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44">GLP-44 vector</a>
+            (α=2.0, every layer) on the TP4 profile, verified in a lab window.</p>
+          <div class="project-links">
+            <a class="button primary" href="https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://huggingface.co/msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44">Model vector <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-benchmark" aria-label="RiNGSiDE facts on four DGX Spark nodes">
+          <span class="benchmark-label">RiNGSiDE · 2×/4× DGX Spark · GLM-5.3-Flash</span>
+          <div class="project-metrics">
+            <div class="project-metric">
+              <span class="metric-label">Decode</span>
+              <div><strong>~36</strong> <span class="project-unit">tok/s</span></div>
+              <span class="metric-note">freeform, production lane; 53–64 structured with spec decode</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Context</span>
+              <div><strong>1M</strong> <span class="project-unit">tokens</span></div>
+              <span class="metric-note">3/3 needles retrieved, TP4</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Topologies</span>
+              <div><strong>TP2 + TP4</strong></div>
+              <span class="metric-note">switchless ring, no switch</span>
+            </div>
+          </div>
+          <a class="benchmark-source" href="https://github.com/msuiche/weightless#lanes">Production-lane numbers: msuiche/weightless README ↗</a>
+        </div>
+      </article>
+      <article class="card project-card" data-repo="ddalcu/mlx-serve">
+        <div class="project-overview">
+          <div class="project-heading">
+            <span class="pill valid">● GLP v3 built in</span>
+            <span class="star-chip" data-stars="2885" title="GitHub stars">★ 2,885</span>
+            <span class="project-number">04</span>
+          </div>
+          <h3><a class="project-owner" href="https://github.com/ddalcu" title="ddalcu on GitHub">ddalcu</a><wbr>/mlx-serve</h3>
+          <p class="project-tagline">Native LLM inference server for Apple Silicon — no Python.</p>
+          <p class="project-description">OpenAI + Anthropic API compatible. Zig backend, Swift frontend
+            macOS app with chat, music, voice, video generation. Native GLP support
+            serves <a href="https://huggingface.co/msuiche">msuiche's control vectors</a>
+            (spec v3, <code>hc_fold_pre_engram</code>) on Apple Silicon — the only
+            Metal-native GLP runtime with zero Python dependencies.</p>
+          <div class="project-links">
+            <a class="button primary" href="https://github.com/ddalcu/mlx-serve">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40">Model vector <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-benchmark" aria-label="mlx-serve facts on Apple Silicon">
+          <span class="benchmark-label">mlx-serve · Apple Silicon · Zig + Swift</span>
+          <div class="project-metrics">
+            <div class="project-metric">
+              <span class="metric-label">Runtime</span>
+              <div><strong>Zig + Swift</strong></div>
+              <span class="metric-note">no Python, no CUDA, no Docker</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">GLP support</span>
+              <div><strong>Native v3</strong></div>
+              <span class="metric-note">hc_fold_pre_engram, per-request steering</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">API</span>
+              <div><strong>OpenAI + Anthropic</strong></div>
+              <span class="metric-note">compatible, streaming</span>
+            </div>
+          </div>
+          <a class="benchmark-source" href="https://github.com/ddalcu/mlx-serve">Native GLP support: mlx-serve README ↗</a>
+        </div>
+      </article>
+      <article class="card project-card" data-repo="robertelee78/hf2q">
+        <div class="project-overview">
+          <div class="project-heading">
+            <span class="pill valid">● GLP v3 built in</span>
+            <span class="star-chip" data-stars="10" title="GitHub stars">★ 10</span>
+            <span class="project-number">05</span>
+          </div>
+          <h3><a class="project-owner" href="https://github.com/robertelee78" title="robertelee78 on GitHub">robertelee78</a><wbr>/hf2q</h3>
+          <p class="project-tagline">Pure-Rust CLI for converting HF models and serving them on Apple Silicon.</p>
+          <p class="project-description">No C++ at build, test, or runtime — the inference path runs
+            entirely on <code>mlx-native</code> Metal kernels. OpenAI-compatible HTTP API with
+            SlotAware full-context agentic serving. Native GLP support with per-request steering
+            and spec v3 fold-site semantics.</p>
+          <div class="project-links">
+            <a class="button primary" href="https://github.com/robertelee78/hf2q">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40">Model vector <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-benchmark" aria-label="hf2q facts on Apple Silicon">
+          <span class="benchmark-label">hf2q · Apple Silicon · Rust + mlx-native</span>
+          <div class="project-metrics">
+            <div class="project-metric">
+              <span class="metric-label">Runtime</span>
+              <div><strong>Pure Rust</strong></div>
+              <span class="metric-note">no C++, no Python, Metal-native</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">GLP support</span>
+              <div><strong>Native v3</strong></div>
+              <span class="metric-note">per-request steering, fold-site</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Serving</span>
+              <div><strong>SlotAware</strong></div>
+              <span class="metric-note">full-context agentic, shared weights</span>
+            </div>
+          </div>
+          <a class="benchmark-source" href="https://github.com/robertelee78/hf2q">Native GLP support: hf2q README ↗</a>
+        </div>
+      </article>
+      <article class="card project-card" data-repo="mxfp0/Qwen4-35B-A3B-NVFP4-RTX-5090">
+        <div class="project-overview">
+          <div class="project-heading">
+            <span class="pill valid">● GLP v1 built in</span>
+            <span class="star-chip" data-stars="5" title="GitHub stars">★ 5</span>
+            <span class="project-number">03</span>
+          </div>
+          <h3><a class="project-owner" href="https://x.com/mxfp0" title="mxfp0 on X">mxfp0</a><wbr>/Qwen4-35B-A3B-NVFP4-RTX-5090</h3>
+          <p class="project-tagline">All of Qwen4 35B-A3B — vision included — on one 32 GB RTX 5090.</p>
+          <p class="project-description">Hyperflare’s native Rust runtime with Blackwell CUDA graphs, DFlash2
+            speculative decoding, and an inline NVFP4 QSA KV cache, serving the JMNI-Labs hybrid NVFP4
+            checkpoint. The opt-in <code>CYBER_GLP=1</code> lane mounts msuiche’s
+            <a href="https://huggingface.co/msuiche/Qwen4-35B-A3B-msuiche-cyber-GLP-L39">qwen4-perlayer-glp.gguf</a>
+            (39 × 8,192-d post-layer residual projections) against the stock weights.</p>
+          <div class="project-links">
+            <a class="button primary" href="https://github.com/mxfp0/Qwen4-35B-A3B-NVFP4-RTX-5090">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://huggingface.co/msuiche/Qwen4-35B-A3B-msuiche-cyber-GLP-L39">Model vector <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-benchmark" aria-label="RTX 5090 single-GPU facts">
+          <span class="benchmark-label">mxfp0 · 1× RTX 5090 · Hyperflare</span>
+          <div class="project-metrics">
+            <div class="project-metric">
+              <span class="metric-label">KV pool</span>
+              <div><strong>895K</strong> <span class="project-unit">tokens</span></div>
+              <span class="metric-note">NVFP4 QSA KV, 16 streams</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Aggregate decode</span>
+              <div><strong>2,320</strong> <span class="project-unit">tok/s</span></div>
+              <span class="metric-note">C=16; 345–867 single-stream</span>
+            </div>
+            <div class="project-metric">
+              <span class="metric-label">Prefill</span>
+              <div><strong>29.8K</strong> <span class="project-unit">tok/s</span></div>
+              <span class="metric-note">9.54 s TTFT at 254K ctx</span>
+            </div>
+          </div>
+          <a class="benchmark-source" href="https://github.com/mxfp0/Qwen4-35B-A3B-NVFP4-RTX-5090#readme">Numbers from the repo README (v7 audit) ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

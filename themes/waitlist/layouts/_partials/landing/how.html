@@ -1,0 +1,80 @@
+<section id="how">
+  <div class="wrap">
+    <span class="kicker"><b>§ 05</b> &nbsp;the intervention</span>
+    <h2 class="display">The direction, <em>not the model.</em></h2>
+    <p class="lede">Abliteration edits weights and ships a checkpoint. Weightless never touches the
+      weights: the refusal direction is removed in <b>activation space</b> at inference time, per layer,
+      at the site measurement picks for each architecture. What you download is the direction, nothing
+      else.</p>
+    <div class="formula">
+      h&nbsp; <span class="op">←</span> &nbsp;h − α·(h·d̂)d̂
+      <small>projective removal of the refusal component, not llama.cpp's additive <code>h += v</code>, which pushes every token <i>along</i> the axis and fails silently</small>
+      <div class="formula-v3">
+        <span class="formula-v3-label">GLP v3 · hc fold, pre-Engram</span>
+        <div class="formula-v3-equation">
+          h = mean<sub>c</sub>(stream)<br>
+          stream<sub>c</sub> <span class="op">←</span> stream<sub>c</sub> − α·(h·d̂)d̂
+        </div>
+        <small>Apply for every copy c. The companion attention writer uses the same directions and α.</small>
+      </div>
+    </div>
+    <figure class="explainer">
+      <video controls preload="none" playsinline poster="explainer-poster.jpg" width="1280" height="720">
+        <source src="weightless-explainer.mp4" type="video/mp4">
+        <track kind="captions" src="weightless-explainer.vtt" srclang="en" label="English" default>
+        <p>Your browser cannot play this video.
+          <a href="weightless-explainer.mp4">Download the MP4</a> instead.</p>
+      </video>
+      <figcaption><b>60 seconds</b><span>What a refusal direction is, where GLP subtracts it
+        layer by layer, and why the base weights never change. Captioned; sound on.</span></figcaption>
+    </figure>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num"><b>01</b> · ship the vector</span>
+        <h3>Megabytes, not terabytes</h3>
+        <p>A GLP (GGUF Layer Projection) file: per-layer unit directions, fp32, under a
+          <code>glp.*</code> metadata contract — published across base models from 2.6B to ~2.9T
+          parameters, with megabyte-scale files. A reader that doesn't understand
+          <code>glp.mode=project</code> must <b>refuse the file</b>, never fall back to adding.</p>
+      </div>
+      <div class="card">
+        <span class="num"><b>02</b> · patch at boot</span>
+        <h3>Fail-closed hotfix</h3>
+        <p><code>patches/hotfix-*.py</code> installs the hook inside stock vLLM at container start.
+          No image build, no fork. A boot that can't apply steering <b>never serves unsteered</b> –
+          and a one-rank-only config can't split a TP pair.</p>
+      </div>
+      <div class="card">
+        <span class="num"><b>03</b> · no patch, dense models only</span>
+        <h3>The LoRA fold</h3>
+        <p>For <b>dense models only</b>, the Qwen3.8-27B lane offers the same intervention
+          as a closed-form rank-1 LoRA (<code>lora_A = −α·d̂ᵀW</code>) on stock vLLM/peft,
+          with no hotfix and matching delivery on hardware.</p>
+        <p><b>MoE (mixture-of-experts) models require our GGUF/GLP extension</b>
+          and the runtime projection hotfix.</p>
+      </div>
+      <div class="card">
+        <span class="num"><b>04</b> · GLP spec_version 3</span>
+        <h3>Fold + companion writer</h3>
+        <p>On DeepSeek V4.1's multi-copy stream, <code>h = mean<sub>c</sub>(stream)</code> after
+          the hyper-connection fold and before Engram. Project that mean, then subtract the same
+          term from every copy. <code>direction.N</code> targets the fold consuming layer N's
+          FFN write.</p>
+        <p>The attention output writer applies the same directions and α to limit re-deposit.
+          This is the <b>same projection at a paired site</b>, not a new operation. A reader that
+          can only steer the fold under-doses and must refuse the vector.</p>
+      </div>
+    </div>
+    <p class="lede" style="font-size:13.5px">Site note, 2026-09-04: on the DSV4 Flash lane the vLLM
+      anchor we had labeled "post-layer residual" actually fires on the layer's pending FFN write,
+      before the hyper-connection fold (the runtime defers the fold into the next layer's fused
+      kernel), so GLP-29 now ships relabeled <code>hook_point=ffn_out_pre_residual</code> at α=6.0,
+      alongside its residual-site sibling GLP-42 (layers 1–42, α=1.5).
+      Measured ordering on this architecture: FFN writer ≫ true residual ≫ attention writer, the
+      published numbers stand, the label was wrong. The other pre-v3 lanes materialize the
+      post-layer stream before steering and are verified site-true; DeepSeek V4.1 now uses the
+      GLP v3 fold-and-writer path described above. Full writeup:
+      <a href="https://msuiche.com/posts/autoresearch-sticky-refusals-free-speculative-decoding-and-the-invisible-quantisation-cliff/" style="color:var(--cyan)">the field-notes post</a>.</p>
+  </div>
+</section>

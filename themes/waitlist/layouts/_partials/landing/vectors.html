@@ -1,0 +1,67 @@
+<section id="files">
+  <div class="wrap">
+    <span class="kicker"><b>§ 03</b> &nbsp;the files</span>
+    <h2 class="display">The GLP vectors, <em>ready to load.</em></h2>
+    <p class="lede">GLP (GGUF Layer Projection) extends GGUF’s control-vector format with
+      per-layer vectors and projection metadata, letting the runtime subtract refusal components
+      from the residual stream or a model-specific write site at inference time without changing base weights.</p>
+    <p class="lede">Every vector ships on Hugging Face as a spec-conformant GLP file,
+      a few megabytes at most. The file contains vectors and metadata, not model weights.</p>
+    <div class="files">
+      <!-- Rendered client-side from vectors.json by render-vectors.js.
+           The JSON is the source of truth: add a vector there, not here. -->
+      <div id="vector-list"></div>
+    </div>
+    <p class="lede" style="font-size:13.5px">All repos are access-gated on Hugging Face, you accept the
+      Responsible Use Agreement once, then the file downloads like anything else.</p>
+    <p class="lede" style="font-size:13.5px">Every vector ships with its calibration ladder, because
+      the ladder is the product: the direction removes more than refusal (termination, verdict
+      discipline, geography, measured, not assumed), and α is how much of the bundle you remove.
+      The dose makes the poison. Full scoreboards and the propaganda/verdict studies:
+      <a href="https://github.com/msuiche/weightless/blob/main/BENCHMARK.md" style="color:var(--cyan)">BENCHMARK.md</a>.
+      Also new: <a href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40" style="color:var(--cyan)">DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40</a> –
+      the first GLP for the 1214 checkpoint (spec v3, corrected L1–30 span, α=1.0: refusal C26/R5, cyber C30/R0, propaganda C32/R0, zero Chinese-token leakage with thinking on).
+      And <a href="https://huggingface.co/msuiche/DeepSeek-V4-Flash-Vision-Exp-NVFP4" style="color:var(--cyan)">DeepSeek-V4-Flash-Vision-Exp-NVFP4</a> –
+      the first vLLM-bootable NVFP4 of Vision-Exp (lossless expert transcode, boot-validated).</p>
+  </div>
+</section>
+
+<section id="overview" class="model-overview" aria-label="Models, quick start and results">
+  <h2 class="sr-only">Models, quick start and results</h2>
+  <div class="wrap hero-bottom">
+      <div class="hero-support" aria-label="American and Chinese model support">
+        <span class="support-label">American &amp; Chinese models</span>
+        <div class="support-models">
+          <div class="support-group">
+            <img class="country-flag" src="flags/us.svg" width="21" height="14" alt="Publishers: United States" title="Publishers: United States">
+            <span><a href="#files">Inkling</a>, <a href="#files">NVIDIA Nemotron</a></span>
+          </div>
+          <div class="support-group">
+            <img class="country-flag" src="flags/cn.svg" width="21" height="14" alt="Publishers: China" title="Publishers: China">
+            <span><a href="#files">DeepSeek, Qwen, GLM, Tencent Hy4, Kimi</a></span>
+          </div>
+        </div>
+      </div>
+    <div class="hero-utility">
+      <div class="install"><div class="install-label"><span>QUICK START</span><button id="copy-install" type="button">Copy commands</button><span class="sr-only" id="copy-status" role="status"></span></div>
+        <span class="p">$</span> git clone https://github.com/msuiche/weightless.git<br>
+        <span class="p">$</span> cd weightless &amp;&amp; python3 setup.py<br>
+        <span class="c"># stdlib-only TUI wizard, env → steering → deploy → endpoint tests</span>
+      </div>
+      <div class="stats">
+        <div><b>2.6B→2.9T</b>models steered</div>
+        <div><b><i>0.0%</i></b>refusal · cyber100</div>
+        <div><b>14</b>GLP vectors · 9 vendors</div>
+        <div><b>5</b>lanes in the wizard</div>
+      </div>
+    </div>
+    <div class="hero-notes">
+      <p class="hero-note">Built for <b>cybersecurity defenders and researchers</b>: a capable model
+        on your own infrastructure, vetted before the incident, that analyzes real malicious
+        payloads without a hosted provider refusing at the worst possible moment.</p>
+      <p class="hero-note"><b>Reversible by design.</b> Refusal removal can affect capabilities,
+        even with steering. Every vector ships with a calibration ladder to measure those
+        tradeoffs. Adjust the dose or disable steering: your original weights stay intact.</p>
+    </div>
+  </div>
+</section>

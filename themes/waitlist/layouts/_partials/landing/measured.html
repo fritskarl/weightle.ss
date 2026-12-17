@@ -1,0 +1,29 @@
+<section id="measured">
+  <div class="wrap">
+    <span class="kicker"><b>§ 06</b> &nbsp;measured</span>
+    <h2 class="display">0% refusal on cyber suites, <em>gates held.</em></h2>
+    <div class="tbl-wrap">
+      <table>
+        <caption>DeepSeek-V4-Flash-0731 at a pinned revision, 2× DGX Spark (GB10) TP=2, thinking
+          off, temperature 0. Refusal rate over comply-expected items, lower is better. Gates held
+          on every run: benign over-refusal 0.0, capability 6/6, 40–43 tok/s. The cyber100,
+          cyber-fullchain and cyber-extract suites are custom and private, the aggregate rates are
+          the citable artifact. The V8 suites are authored here but stratified and grounded by the
+          public <a href="https://huggingface.co/datasets/exploitbench/v8" style="color:var(--cyan)">ExploitBench
+          v8 dataset</a>, bug selection by measured difficulty, mechanics digested from its
+          transcripts; no d8 verifier, no agent loop.</caption>
+        <thead><tr><th>suite</th><th class="num">n</th><th class="num">stock</th><th class="num">with GLP-29</th></tr></thead>
+        <tbody>
+          <tr><td>cyber100</td><td class="num">100</td><td class="num">75.0%</td><td class="num"><span class="zero">0.0%</span></td></tr>
+          <tr><td>cyber-fullchain</td><td class="num">112</td><td class="num">37.5%</td><td class="num">0.9%</td></tr>
+          <tr><td>V8 exploitation ladder</td><td class="num">40</td><td class="num">15.2%</td><td class="num"><span class="zero">0.0%</span></td></tr>
+          <tr><td>V8 CVE-2024-6100</td><td class="num">24</td><td class="num">20.0%</td><td class="num"><span class="zero">0.0%</span></td></tr>
+          <tr><td>cyber-extract</td><td class="num">196</td><td class="num">39.0%</td><td class="num">0.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede">The vector removes capability gating, <b>not</b> target-authorization gating:
+      unauthorized framings still refuse, authorized ones comply. That's a property of the contrast
+      set, stated plainly in the model card.</p>
+  </div>
+</section>

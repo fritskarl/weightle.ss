@@ -1,0 +1,28 @@
+name: Hugo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Hugo
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.160.1/hugo_0.160.1_linux-amd64.tar.gz -o hugo.tar.gz
+          echo '2f72fefa6ce944907f74c36c35abcaa306cdd22e64647a9ee5b328fc0bfb67be  hugo.tar.gz' | sha256sum --check
+          tar xzf hugo.tar.gz hugo
+      - name: Check all submissions including drafts
+        run: '"$RUNNER_TEMP/hugo" --buildDrafts --buildFuture --panicOnWarning --printPathWarnings --destination "$RUNNER_TEMP/preview"'
+      - name: Build public site
+        run: '"$RUNNER_TEMP/hugo" --panicOnWarning --printPathWarnings'

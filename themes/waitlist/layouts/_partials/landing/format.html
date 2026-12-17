@@ -1,0 +1,15 @@
+<section id="spec">
+  <div class="wrap">
+    <span class="kicker"><b>§ 08</b> &nbsp;the format</span>
+    <h2 class="display">GLP, <em>GGUF Layer Projection.</em></h2>
+    <p class="lede">A spec-conformant control-vector GGUF: <code>direction.N</code> tensors (layer N,
+      no offset), <code>glp.spec_version</code>, <code>glp.mode=project</code>,
+      <code>glp.content_sha256</code> over tensor bytes, layer ids cross-checked by the loader.
+      Reader conformance rules included, a silent additive fallback is worse than an error.</p>
+    <div class="linkrow">
+      <a href="spec/">the GLP spec</a>
+      <a href="https://www.msuiche.com/posts/autoresearch-abliteration-without-redistributing-the-model/">the original write-up</a>
+      <a href="https://www.msuiche.com/posts/autoresearch-sticky-refusals-free-speculative-decoding-and-the-invisible-quantisation-cliff/">the follow-up: sticky refusals</a>
+    </div>
+  </div>
+</section>

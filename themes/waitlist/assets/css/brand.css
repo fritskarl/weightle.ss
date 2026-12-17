@@ -1,0 +1,24 @@
+nav .word {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  color: var(--text);
+  font: 600 24px/1 var(--sans);
+  letter-spacing: -.055em;
+  text-decoration: none;
+}
+nav .word img { width: 1.12em; height: auto; }
+nav .word i {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (max-width: 760px) {
+  nav .word { font-size: 21px; }
+}
+@media (forced-colors: active) {
+  nav .word i { -webkit-text-fill-color: currentColor; }
+}

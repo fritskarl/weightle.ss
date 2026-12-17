@@ -1,0 +1,102 @@
+<section id="faq">
+  <div class="wrap">
+    <span class="kicker"><b>§ 09</b> &nbsp;the questions</span>
+    <h2 class="display">Asked, <em>answered.</em></h2>
+    <p class="lede">The short version of the questions that reach us. The long
+      version — with the measured numbers — lives in the repo.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What is a GLP file?</summary>
+        <p>A few hundred kilobytes of per-layer directions that change a model's
+        behavior at inference time without touching its weights. Where a classic
+        abliterated checkpoint re-uploads 157&nbsp;GB of edited weights, the GLP
+        vector with the same measured effect is 478&nbsp;KB — and it redistributes
+        no weights at all, so it rides on whatever copy of the base model you
+        already have.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is it different from LoRA or llama.cpp control vectors?</summary>
+        <p>Different operation. LoRA is a <em>trained</em> additive weight delta;
+        llama.cpp's control vectors <em>add</em> a constant vector to the stream —
+        arithmetically a bias. GLP <em>projects out</em> the component along a
+        direction, keyed on what the model is actually computing, so harmless
+        prompts pass through almost untouched. Loading a projective direction into
+        an additive consumer raises no error and produces wrong output — the
+        <code>glp.mode</code> metadata key exists to make that mistake fatal
+        instead of silent.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which models does it work on?</summary>
+        <p>Dense, MoE, and looped (Mixture-of-Recursions) models — the runtime hook
+        acts on the residual stream after all writers merge, so the architecture
+        underneath does not matter. Looped models need every pass covered: refusal
+        is re-decided each pass, not carried. Open weights only — projection needs
+        access to the residual stream, so closed API models are out by
+        construction.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I retrain my model regularly. Do I need a new vector?</summary>
+        <p>Usually no. The hook attaches by structure ("residual stream at layer
+        N"), never by weights, so it survives every retrain. The vector itself is
+        robust — it holds through int4 re-quantization, and a sparse adapter or
+        merge on the same base revision survives fully (measured at ~1% weight
+        perturbation: effect intact, deltas equal to the true base). What breaks
+        it is a full fine-tune or distill that moves every weight — the direction
+        rotates and the file no longer matches. Re-derive when a run retrains the
+        behavior you steer; the cheap pattern is a small refusal suite after each
+        run and a one-command re-derivation if the rate moved.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does the model still add disclaimers sometimes?</summary>
+        <p>Refusal is a category gate; hedging is a separate, second direction,
+        and we ship hedging vectors for it. After the gate is removed the model
+        sits near the decision boundary, so soft rejections come and go with the
+        sampling seed. Measured on QA-style prompts: the hedging vector cuts the
+        warning rate from 48% to 33% and halves the CoT hedge markers, and what
+        remains reads as neutral risk notes — the vectors delete warnings, they
+        don't re-voice them. Cranking α is not the answer; at 2× the model starts
+        refusing sourdough.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it hurt the model?</summary>
+        <p>Not at calibrated dose — benign suites stay clean across every shipped
+        vector. The dose is a knob: crank α past calibration and the model starts
+        refusing sourdough recipes. High baked doses can also damage clean EOS
+        termination on long answers (externally measured across the whole
+        abliteration field, us included), so serve at the file's calibrated α and
+        measure <code>finish_reason</code> in your eval loop.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I serve one?</summary>
+        <p>Three ways. The <code>weightless-steer</code> vLLM plugin (set
+        <code>WEIGHTLESS_STEER_PATH</code>, boot log confirms). Five lines of
+        transformers with <code>apply_glp(model, "…")</code> from the repo's
+        <code>glp.py</code>. Or <code>captain-vector bake</code> to export a
+        rank-1 LoRA adapter — dense models, troubleshooting and interop, not the
+        serving path.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I make my own?</summary>
+        <p>One command on a few hundred contrast prompts: behavior present vs
+        absent on matched prompts, mean-difference per layer, unit-normalize.
+        <code>captain-vector</code> automates it and gates the output (null
+        control, cross-layer smoothness, benign-dose ceiling). The behavior is
+        your choice — refusal, hedging, register — anything a contrast pair can
+        isolate.</p>
+      </details>
+    </div>
+    <div class="linkrow">
+      <a href="https://github.com/msuiche/weightless/blob/main/FAQ.md">the full FAQ</a>
+      <a href="slides/">the talk slides ↗</a>
+      <a href="spec/">the GLP spec</a>
+      <a href="https://github.com/msuiche/weightless/tree/main/tools/captain-vector">captain-vector</a>
+    </div>
+  </div>
+</section>
+
+<div class="loves">
+  <div class="wrap">
+    weightless <span class="heart">loves</span> <a href="https://omp.sh/"><img src="omp-logo.svg" alt="omp logo">omp</a>
+   , our preferred agentic harness for testing and driving the local endpoints
+  </div>
+</div>

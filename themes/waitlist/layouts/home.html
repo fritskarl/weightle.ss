@@ -1,0 +1,34 @@
+{{ define "head" }}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"weightless","description":"Projective refusal steering (GLP control vectors) for LLMs. Base weights stay untouched; steering is applied at inference and can be disabled.","url":"https://weightle.ss/","codeRepository":"https://github.com/msuiche/weightless","programmingLanguage":"Python","license":"https://opensource.org/licenses/Apache-2.0","author":{"@type":"Person","name":"Matt Suiche","url":"https://msuiche.com"}}
+</script>
+<script src="background.js?v=20260906" defer></script>
+<script src="section-navigation.js?v=20260906" defer></script>
+<script src="project-carousel.js?v=20261211" defer></script>
+<script src="flow-data.js?v=20260906" defer></script>
+<script src="flow-evidence.js?v=20260906" defer></script>
+<script src="caution-columns.js?v=20260906" defer></script>
+<script src="caution-evidence.js?v=20260906" defer></script>
+<script src="table-evidence.js?v=20260906" defer></script>
+<script src="caution-map.js?v=20260906" defer></script>
+<link rel="stylesheet" href="refusal-flow.css?v=20260906">
+<script src="comparison.js" defer></script>
+<script src="refusal-flow.js?v=20260906" defer></script>
+<link rel="stylesheet" href="glp-demo.css?v=20261213-demo">
+<script src="glp-demo.js?v=20261213-demo" defer></script>
+<script src="render-vectors.js?v=20261211" defer></script>
+{{ end }}
+
+{{ define "main" }}
+  {{ partial "landing/hero.html" . }}
+  {{ partial "landing/quote.html" . }}
+  {{ partial "landing/demo.html" . }}
+  {{ partial "landing/talk.html" . }}
+  {{ partial "landing/projects.html" . }}
+  {{ partial "landing/vectors.html" . }}
+  {{ partial "landing/research.html" . }}
+  {{ partial "landing/how.html" . }}
+  {{ partial "landing/measured.html" . }}
+  {{ partial "landing/format.html" . }}
+  {{ partial "landing/faq.html" . }}
+{{ end }}

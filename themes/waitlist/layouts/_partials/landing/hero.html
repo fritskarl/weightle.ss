@@ -1,0 +1,42 @@
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="field-art" aria-hidden="true"><canvas id="vector-field"></canvas></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker"><b>§ 01</b> &nbsp;abliteration, weightless</span>
+      <h1 class="display">Abliteration without the weights. <em>Put your model on GLP.</em></h1>
+      <p class="hero-sub"><b>GLP</b> is a small vector that subtracts the refusal
+        direction from the residual stream at inference. Steer refusals while keeping the
+        <b>base weights untouched</b> — enable it when you need it, disable it to return
+        to the original model.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#glp-live-demo">Try it <span class="cta-note">1.3 GB</span> <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="#files">Explore the vectors <span aria-hidden="true">↓</span></a>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="hero-art-caption" aria-label="Animation legend">
+    <span class="sr-only">Schematic: violet planes mark successive model layers, with fixed weights. An inset shows the FFN inside layer ℓ. GLP subtracts a component along its vector at the marked projection site. Cyan and pink then show the original and steered activation states passing through the same subsequent layers. The trajectories illustrate activation space; the layer labels are relative, not a particular model’s layer numbers.</span>
+    <span class="art-key weights"><i aria-hidden="true"></i>Layers / fixed weights</span>
+    <span class="art-key stream"><i aria-hidden="true"></i>Residual / without GLP</span>
+    <span class="art-key projection"><i aria-hidden="true"></i>With GLP</span>
+  </div>
+  <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+  <a class="hero-next" href="#overview">Explore the models <span aria-hidden="true">↓</span></a>
+</header>
+
+<div class="model-strip">
+  <div class="wrap">
+    <a href="#files">Supported models <span aria-hidden="true">↓</span></a>
+    <ul aria-label="Selected model families and publishers">
+      <li><svg role="img" aria-label="DeepSeek" viewBox="0 0 133 36"><use href="models.svg#deepseek"/></svg></li>
+      <li><svg role="img" aria-label="Qwen" viewBox="0 0 105 36"><use href="models.svg#qwen"/></svg></li>
+      <li><svg role="img" aria-label="NVIDIA" viewBox="0 0 118 36"><use href="models.svg#nvidia"/></svg></li>
+      <li><svg role="img" aria-label="Gemma" viewBox="0 0 113 36"><use href="models.svg#gemma"/></svg></li>
+      <li><svg role="img" aria-label="Kimi" viewBox="0 0 88 36"><use href="models.svg#kimi"/></svg></li>
+      <li><svg role="img" aria-label="Z.ai" viewBox="0 0 79 36"><use href="models.svg#zai"/></svg></li>
+    </ul>
+  </div>
+</div>

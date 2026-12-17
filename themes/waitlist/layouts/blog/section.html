@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="wrap journal">
+  <header class="journal-head">
+    <div>
+      <h1>Weightless <em>blog.</em></h1>
+      <p>{{ .Description }}</p>
+    </div>
+    <div class="journal-actions">
+      <a href="{{ site.Params.repository }}#contribute-a-post">Contribute a post <span aria-hidden="true">↗</span></a>
+      {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+    </div>
+  </header>
+  <ol class="entries">
+    {{ range .RegularPages.ByDate.Reverse }}
+      <li>
+        <a class="entry" href="{{ .RelPermalink }}">
+          <div class="entry-meta">{{ partial "byline.html" . }}</div>
+          <div>
+            <h2>{{ .Title }}</h2>
+            <p>{{ .Description }}</p>
+          </div>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  {{ with hugo.Data.writing }}
+    <aside id="writing" aria-labelledby="earlier-writing">
+      <h2 class="kicker" id="earlier-writing">Earlier writing by Matt Suiche</h2>
+      {{ range . }}
+        <a class="entry external" href="{{ .url }}">
+          <span class="entry-meta">{{ .note }}</span>
+          <span>{{ .title }}</span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a>
+      {{ end }}
+    </aside>
+  {{ end }}
+</div>
+{{ end }}

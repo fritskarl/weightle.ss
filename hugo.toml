@@ -1,0 +1,23 @@
+baseURL = 'https://weightle.ss/'
+title = 'Weightless'
+theme = 'waitlist'
+defaultContentLanguage = 'en'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+
+[outputs]
+  home = ['html']
+  section = ['html', 'rss']
+
+[params]
+  repository = 'https://github.com/msuiche/weightle.ss'
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  style = 'github-dark'
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
