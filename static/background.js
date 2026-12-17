@@ -25,28 +25,42 @@
     const styles = getComputedStyle(root);
     palette = ['--art-projection', '--art-weights', '--art-stream', '--muted', '--panel'].map(name => styles.getPropertyValue(name).trim());
   }
+  // A circular bundle looks stationary as it rolls. Give it a long and a short axis.
+  function crossSection(count) {
+    return Array.from({length: count}, (_, i) => {
+      const angle = i * 2 * Math.PI / count;
+      const z = Math.cos(angle) * .66;
+      const y = Math.sin(angle);
+      return { angle: Math.atan2(y, z), spread: Math.hypot(y, z) };
+    });
+  }
+  const narrowStream = crossSection(38);
+  const wideStream = crossSection(64);
+
   function draw() {
     if (!context || !width || !height) return;
     context.clearRect(0, 0, width, height);
     const compact = width < 1100;
-    const strands = compact ? 38 : 64;
+    const strands = compact ? narrowStream : wideStream;
+    const roll = phase * (2 * Math.PI / 18);
     const steps = compact ? 90 : 140;
     const [pink, violet, cyan] = palette;
     const radius = Math.min(height * .23, width * .22);
     // A continuous 3D stream crosses the entire viewport, widening through the layers.
-    function point(t, angle, spread = 1, fixed = false) {
+    function point(t, angle, spread) {
       const envelope = .44 + .56 * Math.sin(Math.PI * t) ** 2;
-      const twist = angle + t * 6.2 + (fixed ? 0 : phase * .16);
+      const twist = angle + t * 6.2;
       const r = radius * envelope * spread;
-      const z = Math.cos(twist) * r;
+      const facing = Math.cos(twist);
+      const z = facing * r;
       const perspective = 1100 / (1100 + z);
       const x = width * (-.12 + t * 1.24);
       const y = height * (.91 - t * .64 + .16 * Math.sin(t * Math.PI * 2 - .9));
       return {
-        x: width * .55 + (x - width * .55 + Math.cos(twist) * r * .26) * perspective + pointerX * z * .13,
+        x: width * .55 + (x - width * .55 + z * .26) * perspective + pointerX * z * .13,
         y: y + Math.sin(twist) * r * perspective + pointerY * z * .12,
         depth: perspective,
-        front: (Math.cos(twist) + 1) / 2
+        front: (1 - facing) / 2
       };
     }
     function stroke(points, color, alpha, weight) {
@@ -107,42 +121,45 @@
       }
       return {index,original,changed,top,bottom,halfWidth};
     });
-    for (let strand = 0; strand < strands; strand++) {
-      const angle = strand / strands * Math.PI * 2;
-      const color = cyan;
+    for (let strand = 0; strand < strands.length; strand++) {
+      const {angle, spread} = strands[strand];
+      const azimuth = angle + roll;
       const points = [];
-      for (let i = 0; i <= steps; i++) points.push(point(i / steps, angle));
+      for (let i = 0; i <= steps; i++) points.push(point(i / steps, azimuth, spread));
+      const front = points[Math.floor(steps * .7)].front;
+      // One stronger ribbon gives the eye a landmark to follow through a full turn.
+      const ridge = strand === 0;
       if (strand % 8 === 0) {
-        // Thin iridescent surfaces give the stream volume between its moving filaments.
-        const edge = [];
-        for (let i = steps; i >= 0; i--) edge.push(point(i / steps, angle + .2));
+        const edge = strands[strand + 2];
         context.beginPath();
-        [...points, ...edge].forEach((p, i) => { if (i) context.lineTo(p.x, p.y); else context.moveTo(p.x, p.y); });
+        for (const p of points) context.lineTo(p.x, p.y);
+        for (let i = steps; i >= 0; i--) {
+          const p = point(i / steps, edge.angle + roll, edge.spread);
+          context.lineTo(p.x, p.y);
+        }
         context.closePath();
-        const sheen = context.createLinearGradient(0, height, width, 0);
-        sheen.addColorStop(0, cyan);
-        sheen.addColorStop(.55, color);
-        sheen.addColorStop(1, cyan);
-        context.fillStyle = sheen;
-        context.globalAlpha = .05;
+        context.fillStyle = cyan;
+        context.globalAlpha = ridge ? .06 + front * .1 : .04;
         context.fill();
       }
-      // A few broad, low-opacity traces create a soft luminous surface.
-      if (strand % 5 === 0) stroke(points, color, .045, compact ? 5 : 8);
-      stroke(points, color, .11 + points[Math.floor(steps * .7)].front * .15, .7);
+      if (strand % 5 === 0) stroke(points, cyan, .045, compact ? 5 : 8);
+      stroke(points, cyan, ridge ? .24 + front * .45 : .1 + front * .15, ridge ? 1.35 : .7);
       for (let i = 3; i < steps; i += 6) {
         const p = points[i];
-        dot(p, color, .65 * p.depth, .16 + p.front * .27);
+        dot(p, cyan, (ridge ? 1.4 : .65) * p.depth, (ridge ? .45 : .16) + p.front * .27);
       }
       const t = (phase * (.045 + strand % 4 * .003) + strand * .618034) % 1;
-      const head = point(t, angle);
-      for (let tail = 7; tail > 0; tail--) {
+      const head = point(t, azimuth, spread);
+      let previous = head;
+      for (let tail = 1; tail <= 7; tail++) {
         const u = t - tail * .003;
-        if (u < 0) continue;
-        stroke([point(u, angle), point(u + .003, angle)], color, (1 - tail / 8) * .65, 1.3);
+        if (u < 0) break;
+        const p = point(u, azimuth, spread);
+        stroke([p, previous], cyan, (1 - tail / 8) * .65, 1.3);
+        previous = p;
       }
-      dot(head, color, 5 * head.depth, .055);
-      dot(head, color, 1.4 * head.depth, .9);
+      dot(head, cyan, 5 * head.depth, .055);
+      dot(head, cyan, 1.4 * head.depth, .9);
     }
     // The residual stream has an unbroken core, with signals moving through fixed layers.
     const core = [];
