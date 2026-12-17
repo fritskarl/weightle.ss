@@ -159,29 +159,31 @@
       dot(point(t, 0, 0), cyan, 6, .12);
       dot(point(t, 0, 0), cyan, 2, 1);
     }
-    // An inset shows the FFN within layer ℓ; it is not another processing layer.
-    // Fixed connections expand and contract the activation.
-    const ffnY = height * (compact ? .855 : .79);
-    // A quiet enclosure separates FFN connections from the stream behind them.
-    context.beginPath();
-    context.roundRect(width * (width < 361 ? .62 : compact ? .5 : .475), height * (compact ? .81 : .686), width * (width < 361 ? .34 : compact ? .43 : .164), height * (compact ? .09 : .205), 10);
-    context.fillStyle = palette[4];
-    context.globalAlpha = .84;
-    context.fill();
-    context.strokeStyle = violet;
-    context.globalAlpha = .34;
-    context.lineWidth = .8;
-    context.stroke();
+    // Fade the filaments behind the FFN, keeping the surrounding paper visible.
+    const ffnX = width * (compact ? .75 : .587);
+    const ffnY = height * .80;
+    const span = Math.min(width * (compact ? .156 : .07), 108);
+    const spacing = Math.max(7, height * .017);
+    context.save();
+    context.translate(ffnX, ffnY);
+    context.scale(span * 1.6, spacing * 8);
+    const fade = context.createRadialGradient(0, 0, .48, 0, 0, 1);
+    fade.addColorStop(0, 'black');
+    fade.addColorStop(1, 'transparent');
+    context.globalCompositeOperation = 'destination-out';
+    context.globalAlpha = .96;
+    context.fillStyle = fade;
+    context.fillRect(-1, -1, 2, 2);
+    context.restore();
     const columns = [4, 9, 4].map((count, col) => Array.from({length: count}, (_, row) => ({
-      x: width * (width < 361 ? .66 + col * .135 : compact ? .55 + col * .16 : .49 + col * .067),
-      y: ffnY + (row - (count - 1) / 2) * height * (compact ? .0065 : .017)
+      x: ffnX + (col - 1) * span,
+      y: ffnY + (row - (count - 1) / 2) * spacing
     })));
     const inputCenter = {x: columns[0][0].x, y: ffnY};
     const outputCenter = {x: columns[2][0].x, y: ffnY};
-    const insetRight = width * (width < 361 ? .96 : compact ? .93 : .639);
-    const insetTop = height * (compact ? .81 : .686);
+    const layerBase = {x:split.x, y:layers[3].bottom};
     context.setLineDash([3, 5]);
-    stroke([{x:layers[3].original.x,y:layers[3].bottom},{x:insetRight,y:insetTop}],violet,.45,.8);
+    stroke([layerBase, {x:ffnX, y:layerBase.y}, columns[1][0]],violet,.6,1);
     context.setLineDash([]);
     stroke([{x:inputCenter.x-12,y:ffnY},inputCenter],cyan,.8,1.2);
     stroke([outputCenter,{x:outputCenter.x+12,y:ffnY}],cyan,.8,1.2);
@@ -248,20 +250,22 @@
     if (!compact) {
       function label(text, anchor, x, y, color) {
         stroke([anchor, {x, y: y + 6}], color, .35, .7);
-        context.font = '10px ui-monospace, Menlo, monospace';
+        context.font = '11px ui-monospace, Menlo, monospace';
         context.fillStyle = color;
         context.globalAlpha = .95;
         context.fillText(text, x, y);
       }
       label('WITHOUT GLP', point(.82, 0, 0), width * .75, height * .1, cyan);
-      label('WITH GLP', steered(.73), width * .85, height * .64, pink);
+      label('WITH GLP', steered(.5), width * .88, height * .61, pink);
       label('GLP PROJECTION · d̂', {x:split.x,y:(split.y+changedAtSite.y)/2}, width * .73, height * .69, pink);
-      label('FFN · INSIDE LAYER ℓ', columns[1][8], width * .51, height * .91, violet);
-      label('RESIDUAL STREAM', point(.52, 0, 0), width * .57, height * .62, cyan);
+      label('RESIDUAL STREAM', point(.52, 0, 0), width * .55, height * .54, cyan);
     }
     // Layer names are drawn last so moving filaments cannot obscure the labels.
-    context.font = `${compact ? 8 : 10}px ui-monospace, Menlo, monospace`;
+    context.font = `${width < 500 ? 9 : 11}px ui-monospace, Menlo, monospace`;
     context.textAlign = 'center';
+    context.fillStyle = violet;
+    context.globalAlpha = .95;
+    context.fillText('FFN · INSIDE LAYER ℓ', ffnX, ffnY + 4 * spacing + 19);
     for (const layer of layers.filter(layer => layer.index >= 3)) {
       const name = layer.index === 3 ? 'LAYER ℓ' : `LAYER ℓ+${layer.index-3}`;
       const x = Math.min(width-context.measureText(name).width/2-8,layer.original.x);

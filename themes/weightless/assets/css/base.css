@@ -130,38 +130,7 @@ code {
   color: var(--cyan);
 }
 
-/* ---------- hero ---------- */
-header.hero { padding: 88px 0 80px; position: relative; overflow: hidden; }
-.hero-glow {
-  position: absolute; inset: -30% -10% auto; height: 560px;
-  background:
-    radial-gradient(400px 400px at 20% 30%, rgba(57,197,207,.10), transparent 65%),
-    radial-gradient(400px 400px at 52% 18%, rgba(63,185,80,.10), transparent 65%),
-    radial-gradient(440px 440px at 82% 32%, rgba(57,197,207,.09), transparent 65%);
-  pointer-events: none;
-}
-.hero-grid { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; }
-.hero-grid > div { min-width: 0; }  /* grid items floor at min-content otherwise */
-h1.display {
-  margin-top: 20px;
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: clamp(48px, 6.4vw, 84px);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-}
-h1.display em {
-  font-style: italic;
-  background: var(--grad);
-  background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: slide 9s ease-in-out infinite;
-}
-@keyframes slide { 0%,100% { background-position: 0% 0 } 50% { background-position: 100% 0 } }
-.hero-sub { margin-top: 20px; color: var(--muted); max-width: 54ch; }
-.hero-sub b { color: var(--text); font-weight: 600; }
+/* ---------- quick start ---------- */
 
 .install {
   margin-top: 34px;
@@ -191,21 +160,6 @@ h1.display em {
   letter-spacing: -0.02em;
 }
 .stats div b i { font-style: normal; color: var(--ok); }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .hero-glow {
-    background:
-      radial-gradient(400px 400px at 20% 30%, rgba(201,146,14,.10), transparent 65%),
-      radial-gradient(400px 400px at 52% 18%, rgba(168,116,10,.12), transparent 65%),
-      radial-gradient(440px 440px at 82% 32%, rgba(125,95,18,.09), transparent 65%);
-  }
-}
-:root[data-theme="light"] .hero-glow {
-  background:
-    radial-gradient(400px 400px at 20% 30%, rgba(201,146,14,.10), transparent 65%),
-    radial-gradient(400px 400px at 52% 18%, rgba(168,116,10,.12), transparent 65%),
-    radial-gradient(440px 440px at 82% 32%, rgba(125,95,18,.09), transparent 65%);
-}
 
 /* ---------- pull quote ---------- */
 .quoteband { border-top: 1px solid var(--line); padding: 100px 0; }
@@ -438,7 +392,6 @@ footer a:hover { color: var(--cyan); }
 footer .flinks { display: flex; gap: 20px; flex-wrap: wrap; }
 
 @media (max-width: 820px) {
-  .hero-grid { grid-template-columns: 1fr; }
   .cards, .lanes { grid-template-columns: 1fr; }
   .card, .lane { border-right: none; border-bottom: 1px solid var(--line); padding: 22px 0 18px; }
   .card + .card, .lane + .lane { padding-left: 0; }

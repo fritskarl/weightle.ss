@@ -1,30 +1,29 @@
 <header class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="field-art" aria-hidden="true"><canvas id="vector-field"></canvas></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="kicker"><b>§ 01</b> &nbsp;abliteration, weightless</span>
-      <h1 class="display">Abliteration without the weights. <em>Put your model on GLP.</em></h1>
-      <p class="hero-sub"><b>GLP</b> is a small vector that subtracts the refusal
-        direction from the residual stream at inference. Steer refusals while keeping the
-        <b>base weights untouched</b> — enable it when you need it, disable it to return
-        to the original model.</p>
+  <div class="hero-stage">
+    <canvas id="vector-field" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <h1 class="display">Abliteration<br>without the weights.</h1>
+      <p class="hero-tagline">Put your model on GLP.</p>
+      <p class="hero-sub">Weightless uses a small GLP vector to steer model refusals at inference time. The original weights stay untouched.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#glp-live-demo">Try it <span class="cta-note">1.3 GB</span> <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="#files">Explore the vectors <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#glp-live-demo" aria-describedby="demo-size">Run the demo</a>
+        <a class="vector-link" href="#files">Browse vectors
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg>
+        </a>
       </div>
-
+      <p id="demo-size">Runs in your browser · 1.3 GB initial download</p>
     </div>
-
   </div>
-  <div class="hero-art-caption" aria-label="Animation legend">
-    <span class="sr-only">Schematic: violet planes mark successive model layers, with fixed weights. An inset shows the FFN inside layer ℓ. GLP subtracts a component along its vector at the marked projection site. Cyan and pink then show the original and steered activation states passing through the same subsequent layers. The trajectories illustrate activation space; the layer labels are relative, not a particular model’s layer numbers.</span>
-    <span class="art-key weights"><i aria-hidden="true"></i>Layers / fixed weights</span>
-    <span class="art-key stream"><i aria-hidden="true"></i>Residual / without GLP</span>
-    <span class="art-key projection"><i aria-hidden="true"></i>With GLP</span>
+  <div class="wrap hero-tools">
+    <div class="hero-art-caption" role="group" aria-label="Animation legend">
+      <span class="sr-only">The two paths show the same activation with and without a GLP projection. Both pass through the same fixed model layers. The connected diagram shows the feed-forward network inside layer ℓ.</span>
+      <span class="art-key weights"><i aria-hidden="true"></i>Fixed layers</span>
+      <span class="art-key stream"><i aria-hidden="true"></i>Without GLP</span>
+      <span class="art-key projection"><i aria-hidden="true"></i>With GLP</span>
+    </div>
+    <a class="hero-next" href="#overview">Quick start <span aria-hidden="true">↓</span></a>
+    <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
   </div>
-  <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
-  <a class="hero-next" href="#overview">Explore the models <span aria-hidden="true">↓</span></a>
 </header>
 
 <div class="model-strip">
