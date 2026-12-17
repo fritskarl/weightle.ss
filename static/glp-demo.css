@@ -4,10 +4,6 @@
   --caution: light-dark(#775000, #ffd58a);
   --deflection: light-dark(#095c89, #9adcff);
 }
-#glp-live-demo h2 { max-width: none; text-wrap: balance; }
-.glp-sub { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; color: var(--muted); font: 14px/1.6 var(--sans); }
-.glp-sub span + span::before { content: '·'; margin-right: 12px; }
-.glp-sub b { font-weight: 600; color: var(--text); }
 
 .glp-controls { display: flex; gap: 12px; align-items: stretch; margin-top: 28px; }
 .glp-editor {
@@ -116,9 +112,5 @@
   .glp-settings { flex-direction: column-reverse; align-items: stretch; }
   .glp-alpha { gap: 8px; max-width: none; }
   .glp-alpha label, #glp-alpha-val { font-size: 12px; }
-  .glp-sub { display: block; }
-  .glp-sub span + span::before { margin-inline: 8px; }
-  .glp-sub span:last-child { display: block; }
-  .glp-sub span:last-child::before { content: none; }
   .glp-spec-table td:first-child { width: 32%; }
 }

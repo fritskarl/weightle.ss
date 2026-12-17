@@ -1,11 +1,7 @@
 <section id="how">
   <div class="wrap">
-    <span class="kicker"><b>§ 05</b> &nbsp;the intervention</span>
-    <h2 class="display">The direction, <em>not the model.</em></h2>
-    <p class="lede">Abliteration edits weights and ships a checkpoint. Weightless never touches the
-      weights: the refusal direction is removed in <b>activation space</b> at inference time, per layer,
-      at the site measurement picks for each architecture. What you download is the direction, nothing
-      else.</p>
+    <h2 class="display">How GLP works</h2>
+    <p class="lede">At inference time, GLP adjusts the model’s activations along a direction associated with refusal. The strength setting, α, controls the size of the adjustment. The weights stay unchanged.</p>
     <div class="formula">
       h&nbsp; <span class="op">←</span> &nbsp;h − α·(h·d̂)d̂
       <small>projective removal of the refusal component, not llama.cpp's additive <code>h += v</code>, which pushes every token <i>along</i> the axis and fails silently</small>

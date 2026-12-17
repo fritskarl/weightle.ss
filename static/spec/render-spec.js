@@ -33,6 +33,13 @@
   }
 
   function enhanceDocument() {
+    // Keep the Markdown title's permalink on the page's single heading.
+    var title = contentEl.querySelector(":scope > h1:first-child");
+    if (title) {
+      document.querySelector(".spec-title h1").id = title.id;
+      title.remove();
+    }
+
     contentEl.querySelectorAll("table").forEach(function (table) {
       var wrap = document.createElement("div");
       wrap.className = "table-wrap";
@@ -66,7 +73,7 @@
     var re = /spec_version\s*(?:=|`|)\s*(\d+)/g;
     while ((match = re.exec(markdown)) !== null) versions.push(Number(match[1]));
     if (versions.length) {
-      versionEl.textContent = "spec v" + Math.max.apply(Math, versions);
+      versionEl.textContent = "v" + Math.max.apply(Math, versions);
       versionEl.hidden = false;
     }
   }

@@ -1,19 +1,20 @@
 {{ define "head" }}
 <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
-<script defer src="render-spec.js"></script>
+<script defer src="render-spec.js?v=20261216-sections"></script>
 {{ end }}
 
 {{ define "main" }}
 <header class="page-header">
   <div class="wrap">
-    <span class="kicker">GGUF control vectors</span>
-    <h1>GLP File Format <em>Specification.</em></h1>
-    <p class="lede">Projective steering travels with its tensors, metadata, apply site, and reader contract. This page renders the canonical specification directly from the weightless repository.</p>
+    <div class="spec-title">
+      <h1>GLP specification</h1>
+      <span id="spec-version" hidden></span>
+    </div>
+    <p class="lede">GGUF Layer Projection (GLP) defines how to store steering vectors in a GGUF file and apply them at inference time.</p>
     <div class="source-actions">
-      <a class="button primary" href="https://github.com/msuiche/weightless/blob/main/docs/spec/GLP.md">View on GitHub <span aria-hidden="true">↗</span></a>
-      <a class="button secondary" href="https://raw.githubusercontent.com/msuiche/weightless/refs/heads/main/docs/spec/GLP.md">Raw Markdown <span aria-hidden="true">↗</span></a>
-      <span id="spec-version" class="version-chip" hidden></span>
+      <a href="https://github.com/msuiche/weightless/blob/main/docs/spec/GLP.md">View on GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://raw.githubusercontent.com/msuiche/weightless/refs/heads/main/docs/spec/GLP.md">Raw Markdown <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </header>
