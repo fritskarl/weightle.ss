@@ -1,6 +1,6 @@
 baseURL = 'https://weightle.ss/'
 title = 'Weightless'
-theme = 'waitlist'
+theme = 'weightless'
 defaultContentLanguage = 'en'
 disableKinds = ['taxonomy', 'term']
 enableRobotsTXT = true
