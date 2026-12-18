@@ -59,6 +59,8 @@
 .prose blockquote { border-left: 2px solid var(--cyan); padding-left: 1em; font-style: italic; }
 .prose img { max-width: 100%; height: auto; }
 .prose code { font-size: .78em; }
+.prose .equation { overflow-x: auto; padding-block: .35em; }
+.prose .equation math { width: max-content; margin-inline: auto; }
 .prose pre { overflow-x: auto; padding: 1em; border-radius: 8px; background: var(--panel); line-height: 1.45; }
 .prose pre code { color: inherit; background: none; padding: 0; border: 0; }
 .prose table { display: block; overflow-x: auto; font: 15px/1.55 var(--sans); }

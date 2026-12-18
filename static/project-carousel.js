@@ -1,54 +1,163 @@
-// project-carousel.js — featured-projects carousel (scroll-snap + arrows +
-// counter) and live GitHub star counts with a baked-in fallback.
-// Static site, no dependencies. Respects prefers-reduced-motion.
+// Native scroll snapping handles touch, trackpad and tab navigation.
 (function () {
   "use strict";
 
-  var track = document.getElementById("projects-track");
-  var prev = document.getElementById("projects-prev");
-  var next = document.getElementById("projects-next");
-  var count = document.getElementById("projects-count");
-  if (!track || !prev || !next || !count) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-carousel]").forEach(section => {
+    const id = section.dataset.carousel;
+    const track = document.getElementById(id + "-track");
+    const prev = document.getElementById(id + "-prev");
+    const next = document.getElementById(id + "-next");
+    const count = document.getElementById(id + "-count");
+    const cards = Array.from(track.children);
+    const toggle = document.getElementById(id + "-autoplay");
+    const pad = n => String(n).padStart(2, "0");
+    let step, visible, last;
+    let resumeAt = 0;
 
-  var cards = Array.prototype.slice.call(track.querySelectorAll(".project-card"));
-  var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function current() {
+      return Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
+    }
 
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    let previousIndex;
+    function update() {
+      const i = current();
+      if (i === previousIndex) return;
+      previousIndex = i;
+      const start = cards.indexOf(track.children[i]);
+      const end = (start + visible - 1) % cards.length;
+      const range = visible === 1 ? pad(start + 1) : `${pad(start + 1)}–${pad(end + 1)}`;
+      const label = `${range} / ${pad(cards.length)}`;
+      if (count.textContent !== label) count.textContent = label;
+      const loop = track.classList.contains("rolling");
+      prev.disabled = !loop && i === 0;
+      next.disabled = !loop && i === last;
+    }
 
-  function current() {
-    var w = track.clientWidth || 1;
-    var i = Math.round(track.scrollLeft / w);
-    return Math.max(0, Math.min(cards.length - 1, i));
-  }
+    function measure() {
+      step = cards.length > 1
+        ? track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left
+        : track.clientWidth;
+      visible = cards.length - Math.round((track.scrollWidth - track.clientWidth) / step);
+      last = cards.length - visible;
+      previousIndex = undefined;
+      prev.hidden = next.hidden = last === 0;
+      if (toggle) syncAutoplay();
+      else update();
+    }
 
-  function update() {
-    var i = current();
-    count.textContent = pad(i + 1) + " / " + pad(cards.length);
-    prev.disabled = i === 0;
-    next.disabled = i === cards.length - 1;
-  }
+    // Reuse the offscreen card, keeping the visible cards at the same coordinates.
+    function recycle(direction) {
+      previousIndex = undefined;
+      const offset = track.scrollLeft;
+      if (direction > 0) track.append(track.firstElementChild);
+      else track.prepend(track.lastElementChild);
+      track.scrollLeft = offset - direction * step;
+    }
 
-  function go(i) {
-    i = Math.max(0, Math.min(cards.length - 1, i));
-    track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
-  }
+    function hold() {
+      resumeAt = performance.now() + 1800;
+    }
 
-  prev.addEventListener("click", function () { go(current() - 1); });
-  next.addEventListener("click", function () { go(current() + 1); });
-  track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+    function move(delta) {
+      if (track.classList.contains("rolling")) {
+        hold();
+        if (delta < 0 && current() === 0) recycle(-1);
+        if (delta > 0 && current() === last) recycle(1);
+      }
+      track.scrollTo({ left: (current() + delta) * step, behavior: reduced.matches ? "instant" : "smooth" });
+    }
 
-  // keyboard arrows when the track (or a card in it) has focus
-  track.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!delta) return;
+      event.preventDefault();
+      if (event.target.parentElement === track && event.target.matches("a")) {
+        const sibling = delta > 0 ? event.target.nextElementSibling : event.target.previousElementSibling;
+        sibling?.focus();
+      } else {
+        move(delta);
+      }
+    });
+    let inView = false;
+    let paused = false;
+    let dragging = false;
+    let frame, previous, fraction;
+    const root = document.documentElement;
+
+    function advance(time) {
+      // Accumulate subpixels so high refresh rates don't round the movement to zero.
+      const elapsed = Math.min(time - previous, 64);
+      previous = time;
+      if (time >= resumeAt) {
+        fraction += elapsed * .07;
+        if (fraction >= 1) {
+          const pixels = Math.floor(fraction);
+          fraction -= pixels;
+          if (track.scrollLeft + pixels >= track.scrollWidth - track.clientWidth) recycle(1);
+          track.scrollLeft += pixels;
+        }
+      }
+      frame = requestAnimationFrame(advance);
+    }
+
+    function syncAutoplay() {
+      cancelAnimationFrame(frame);
+      toggle.hidden = !last || reduced.matches || root.dataset.motion === "paused";
+      const reading = track.matches(":focus-visible") || track.querySelector(":focus-visible");
+      const running = !paused && !toggle.hidden && inView && !document.hidden && !reading && !dragging;
+      // A pointer press or a pause must freeze the current position, not snap to another link.
+      track.classList.toggle("rolling", !toggle.hidden && !reading);
+      previousIndex = undefined;
+      count.setAttribute("aria-live", running ? "off" : "polite");
+      update();
+      if (running) {
+        previous = performance.now();
+        fraction = 0;
+        frame = requestAnimationFrame(advance);
+      }
+    }
+
+    measure();
+    new ResizeObserver(measure).observe(track);
+    if (!toggle) return;
+
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.classList.toggle("paused", paused);
+      toggle.setAttribute("aria-label", paused ? "Resume automatic rotation" : "Pause automatic rotation");
+      syncAutoplay();
+    });
+    track.addEventListener("pointerdown", () => {
+      dragging = true;
+      syncAutoplay();
+    });
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      hold();
+      syncAutoplay();
+    }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    track.addEventListener("wheel", hold, { passive: true });
+    track.addEventListener("focusin", syncAutoplay);
+    track.addEventListener("focusout", syncAutoplay);
+    document.addEventListener("visibilitychange", syncAutoplay);
+    reduced.addEventListener("change", syncAutoplay);
+    new MutationObserver(syncAutoplay).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncAutoplay();
+    }).observe(track);
   });
 
-  window.addEventListener("resize", update);
-  update();
-
-  // Live star counts: baked-in data-stars is the fallback; the GitHub API
-  // refreshes it when reachable. Anonymous, one request per repo, silent fail.
-  cards.forEach(function (card) {
+  // Keep the baked-in star count if GitHub is unavailable.
+  document.querySelectorAll(".project-card[data-repo]").forEach(function (card) {
     var repo = card.getAttribute("data-repo");
     var chip = card.querySelector(".star-chip");
     if (!repo || !chip) return;

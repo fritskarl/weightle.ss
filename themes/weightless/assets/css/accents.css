@@ -1,0 +1,16 @@
+/* Site pages use data-theme; the standalone presentation uses data-mode. */
+:root {
+  --cyan: #62acff;
+  --ok: #3fb950;
+  --grad: linear-gradient(100deg, var(--cyan), var(--ok));
+}
+:root[data-theme="light"], :root[data-mode="light"] {
+  --cyan: #0964ca;
+  --ok: #1a7f37;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]):not([data-mode]) {
+    --cyan: #0964ca;
+    --ok: #1a7f37;
+  }
+}

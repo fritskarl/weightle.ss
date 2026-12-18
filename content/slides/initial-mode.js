@@ -1,0 +1,1 @@
+(function(){var m;try{m=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="dark"?m:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})();

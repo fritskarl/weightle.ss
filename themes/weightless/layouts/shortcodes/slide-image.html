@@ -1,0 +1,2 @@
+{{- $image := .Page.Resources.Get (.Get 0) -}}
+data:image/png;base64,{{- $image.Content | base64Encode | safeHTML -}}

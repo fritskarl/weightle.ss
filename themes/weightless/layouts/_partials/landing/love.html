@@ -1,0 +1,19 @@
+<section id="love" aria-labelledby="love-title" aria-roledescription="carousel" data-carousel="love">
+  <div class="wrap">
+    <div class="carousel-head">
+      <h2 class="display" id="love-title">Community love</h2>
+      <div class="carousel-nav">
+        <a class="love-all" href="{{ relURL "love/" }}">View all posts <span aria-hidden="true">↗</span></a>
+        <button class="carousel-btn" id="love-autoplay" type="button" aria-controls="love-track" aria-label="Pause automatic rotation" hidden></button>
+        <button class="carousel-btn" id="love-prev" type="button" aria-controls="love-track" aria-label="Previous community post" hidden>←</button>
+        <button class="carousel-btn" id="love-next" type="button" aria-controls="love-track" aria-label="Next community post" hidden>→</button>
+        <span class="sr-only" id="love-count" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+    <div class="love-track" id="love-track" role="group" aria-label="Posts about Weightless and GLP" tabindex="0">
+      {{ range first 6 hugo.Data.love }}
+        {{ partial "love-card.html" (dict "post" . "mosaic" false) }}
+      {{ end }}
+    </div>
+  </div>
+</section>

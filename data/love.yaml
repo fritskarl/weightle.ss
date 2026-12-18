@@ -1,0 +1,131 @@
+# Excerpts from x.com/{handle}/status/{id}. The first six also appear on the homepage.
+- name: Ivan Fioravanti
+  handle: ivanfioravanti
+  id: '2132699672963604770'
+  date: '2026-12-15'
+  quote: 'The future of abliteration is a file, not a fork'
+
+- name: Christopher Owen
+  handle: christopherowen
+  id: '2119377428652986432'
+  date: '2026-11-08'
+  quote: 'weightless never touches the weights. It ships one file: 803 KB, 39 vectors, one per layer.'
+  photo: 'Two models, one set of weights: Christopher’s diagram of the stock and steered DeepSeek endpoints.'
+
+- name: David Dalcu
+  handle: ddalcu
+  id: '2133819271226577203'
+  date: '2026-12-18'
+  quote: 'Uncensored DS4 + Qwen4 using GLP (any pack), Thanks @msuiche'
+  photo: 'The mlx-serve release announcement listing GLP steering for Qwen4 and DeepSeek V4.'
+
+- name: Frits Karl
+  handle: FritsKarl
+  id: '2133299062959190051'
+  date: '2026-12-16'
+  quote: "Spent some hours getting @msuiche's GLP file to work in Splash and Basalt."
+  more: 'Both can read it now, the pull requests are open, and Qwen4 stopped refusing harmless but edgy questions.'
+
+- name: Ty
+  handle: tysn_dev
+  id: '2119781311649091742'
+  date: '2026-11-09'
+  quote: 'Swapped to the weightless now. Lossless abliteration is wild.'
+
+- name: Duncan Ogilvie
+  handle: mrexodia
+  id: '2133369095647072445'
+  date: '2026-12-17'
+  quote: 'Some very interesting stuff is cooking for the local AI community, stay tuned!'
+
+- name: いずみ
+  handle: w0rldisy0urz
+  id: '2133916663800336880'
+  date: '2026-12-18'
+  lang: ja
+  quote: 'GLP v4！1214で使えるの楽しみすぎる！！🔥'
+
+- name: Herlon Aguiar
+  handle: mxfp0
+  id: '2130121276794585279'
+  date: '2026-12-08'
+  quote: 'Weightless abliteration opt-in on Qwen4 35B-A3B for a single RTX 5090! Great work by @msuiche'
+  photo: 'Herlon’s Qwen4 benchmark on an RTX 5090, showing 419 tokens per second at single-user decode.'
+
+- name: wolfie
+  handle: wolfie_
+  id: '2130082209164083234'
+  date: '2026-12-07'
+  quote: '@msuiche really interesting work dude. does this scale up to larger models like dsv4.1 flash?'
+
+- name: Kevin Gilbertson
+  handle: unigilby
+  id: '2132762371701772435'
+  date: '2026-12-15'
+  quote: 'The GLP approach looks pretty cool though.'
+
+- name: David Naylor
+  handle: _David_Naylor
+  id: '2115486660775596153'
+  date: '2026-10-28'
+  quote: 'Watching @msuiche walking through model abliteration without editing the base weights at @unpromptedconf'
+  more: 'https://Weightle.ss seems timely given all the model backdooring talk'
+  photo: 'Matt Suiche presenting the residual stream diagram to the audience at [un]prompted.'
+
+- name: SpeederX
+  handle: SpeederXLab
+  id: '2132787106342646024'
+  date: '2026-12-15'
+  quote: 'This was exactly what I was asking about in the other post'
+  more: '… I will try to see that, I have also to try directional steering. We need symmetric defence capabilities'
+
+- name: Tolmo
+  handle: TolmoHQ
+  id: '2129744934618173537'
+  date: '2026-12-07'
+  quote: 'Last night we went down to Austin, TX as a sponsor for the one and only http://www.HackerHoedown.com, where @msuiche gave his lightning talk, "Put Your Model on GLP"'
+  photo: 'Matt Suiche speaking in Austin in front of the Weightless residual stream diagram.'
+
+- name: Zbigniew Majewski
+  handle: majewskizby
+  id: '2132492123886723166'
+  date: '2026-12-14'
+  quote: 'Huge thanks to @msuiche for Weightless.'
+
+- name: Christopher Owen
+  handle: christopherowen
+  id: '2123813644483932545'
+  date: '2026-11-20'
+  quote: 'The approach of http://weightle.ss to focus on the cyber refusals removal rather than removing morality makes it the winner for my usage.'
+
+- name: Maike
+  handle: m7jazin
+  id: '2132584915002621971'
+  date: '2026-12-14'
+  quote: 'Built and published a native GLP-27 weightless abliteration vector (556 KB .gguf, alpha = 0.65) for DeepSeek-V4.1-Flash-1214 on @christopherowen spark-ds41f recipe (4× DGX Spark)'
+  photo: 'Maike’s illustrated announcement for the DeepSeek V4.1 Flash 1214 vector.'
+
+- name: Electric CyberFarmer (soon)
+  handle: rhensing
+  id: '2130135126914867532'
+  date: '2026-12-08'
+  quote: 'Bruh. I don’t know what any of this means but I bet it’s insane!'
+
+- name: Zbigniew Majewski
+  handle: majewskizby
+  id: '2133293335590670587'
+  date: '2026-12-16'
+  quote: "That didn't take long - ds41-fast v0.7.0 is already out"
+  more: '… Added: - Vision - Weightless GLP abliteration from @msuiche'
+
+- name: Christopher Owen
+  handle: christopherowen
+  id: '2123764423600861612'
+  date: '2026-11-20'
+  quote: 'http://weightle.ss steering on GLP Spec v3, chosen per request. Thank you @msuiche.'
+
+- name: Laurence
+  handle: LaurencePostrv
+  id: '2132632588585988380'
+  date: '2026-12-15'
+  quote: 'I can kind of see why TSB wanted to have beers with you, great work sir.'

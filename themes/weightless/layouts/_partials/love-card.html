@@ -1,0 +1,17 @@
+{{- $post := .post -}}
+{{- $avatar := resources.Get (printf "love/%s.webp" $post.handle) -}}
+<a class="love-card" href="https://x.com/{{ $post.handle }}/status/{{ $post.id }}">
+  <span class="love-author">
+    {{ with $avatar }}<img src="{{ .RelPermalink }}" width="42" height="42" loading="lazy" alt="">{{ end }}
+    <span><strong>{{ $post.name }}</strong><span>@{{ $post.handle }}</span></span>
+  </span>
+  <blockquote{{ with $post.lang }} lang="{{ . }}"{{ end }}>{{ $post.quote }}{{ if and .mosaic $post.more }} {{ $post.more }}{{ end }}</blockquote>
+  {{ if and .mosaic $post.photo }}
+    {{ $image := resources.Get (printf "love/%s-media.webp" $post.handle) }}
+    <img class="love-photo" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $post.photo }}" loading="lazy">
+  {{ end }}
+  <span class="love-source">
+    <time datetime="{{ $post.date }}">{{ time.Format "2 Jan 2006" $post.date }}</time>
+    <span>View on X <span aria-hidden="true">↗</span></span>
+  </span>
+</a>

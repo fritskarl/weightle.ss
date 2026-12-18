@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-theme="website" lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ printf "data:image/png;base64,%s" ((resources.Get "favicon.png").Content | base64Encode) | safeURL }}">
+<title>{{ .Title }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="description" content="{{ .Description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="Explore GLP, activation steering and the residual stream with interactive diagrams.">
+<meta property="og:url" content="{{ .Permalink }}">
+<link rel="license" href="{{ (.Resources.Get "LICENSES.txt").RelPermalink }}">
+<script>{{ (.Resources.Get "initial-mode.js").Content | safeJS }}</script>
+<style>
+{{ (resources.Get "css/accents.css").Content | safeCSS }}
+{{ printf ":root{--feather:url(data:image/svg+xml;base64,%s)}" ((resources.Get "feather.svg").Content | base64Encode) | safeCSS }}
+{{ (.Resources.Get "fonts.css").Content | safeCSS }}
+{{ (.Resources.Get "deck.css").Content | safeCSS }}
+</style>
+</head>
+<body>
+<div id="deck">
+<div id="progress"></div>
+{{ .Content }}
+</div>
+<div id="notes" role="dialog" aria-label="Speaker notes" aria-modal="true"><h3>SPEAKER NOTES</h3><p id="notes-body"></p></div>
+<div id="counter"></div>
+<div id="hint">←/→ navigate · N notes · P print</div>
+{{ range slice "navigation.js" "diagrams.min.js" "cover.js" "mode.js" }}
+<script>{{ ($.Resources.Get .).Content | safeJS }}</script>
+{{ end }}
+</body>
+</html>

@@ -23,7 +23,8 @@
 
   function readPalette() {
     const styles = getComputedStyle(root);
-    palette = ['--art-projection', '--art-weights', '--art-stream', '--muted', '--panel'].map(name => styles.getPropertyValue(name).trim());
+    palette = ['--art-projection', '--art-weights', '--art-stream', '--art-blue', '--art-green', '--panel']
+      .map(name => styles.getPropertyValue(name).trim());
   }
   // A circular bundle looks stationary as it rolls. Give it a long and a short axis.
   function crossSection(count) {
@@ -44,7 +45,7 @@
     const strands = compact ? narrowStream : wideStream;
     const roll = phase * (2 * Math.PI / 18);
     const steps = compact ? 90 : 140;
-    const [pink, violet, cyan] = palette;
+    const [pink, violet, cyan, blue, green, panel] = palette;
     const radius = Math.min(height * .23, width * .22);
     // A continuous 3D stream crosses the entire viewport, widening through the layers.
     function point(t, angle, spread) {
@@ -123,6 +124,9 @@
     });
     for (let strand = 0; strand < strands.length; strand++) {
       const {angle, spread} = strands[strand];
+      // Color follows each ribbon as it rolls. Keep the two comparison paths distinct.
+      const sector = strand / strands.length;
+      const color = sector < .34 ? blue : sector < .58 ? violet : sector < .84 ? green : cyan;
       const azimuth = angle + roll;
       const points = [];
       for (let i = 0; i <= steps; i++) points.push(point(i / steps, azimuth, spread));
@@ -138,15 +142,15 @@
           context.lineTo(p.x, p.y);
         }
         context.closePath();
-        context.fillStyle = cyan;
-        context.globalAlpha = ridge ? .06 + front * .1 : .04;
+        context.fillStyle = color;
+        context.globalAlpha = ridge ? .08 + front * .1 : .055;
         context.fill();
       }
-      if (strand % 5 === 0) stroke(points, cyan, .045, compact ? 5 : 8);
-      stroke(points, cyan, ridge ? .24 + front * .45 : .1 + front * .15, ridge ? 1.35 : .7);
+      if (strand % 5 === 0) stroke(points, color, .055, compact ? 5 : 8);
+      stroke(points, color, ridge ? .28 + front * .45 : .13 + front * .16, ridge ? 1.35 : .7);
       for (let i = 3; i < steps; i += 6) {
         const p = points[i];
-        dot(p, cyan, (ridge ? 1.4 : .65) * p.depth, (ridge ? .45 : .16) + p.front * .27);
+        dot(p, color, (ridge ? 1.4 : .65) * p.depth, (ridge ? .45 : .16) + p.front * .27);
       }
       const t = (phase * (.045 + strand % 4 * .003) + strand * .618034) % 1;
       const head = point(t, azimuth, spread);
@@ -155,11 +159,11 @@
         const u = t - tail * .003;
         if (u < 0) break;
         const p = point(u, azimuth, spread);
-        stroke([p, previous], cyan, (1 - tail / 8) * .65, 1.3);
+        stroke([p, previous], color, (1 - tail / 8) * .75, 1.3);
         previous = p;
       }
-      dot(head, cyan, 5 * head.depth, .055);
-      dot(head, cyan, 1.4 * head.depth, .9);
+      dot(head, color, 5 * head.depth, .08);
+      dot(head, color, 1.5 * head.depth, .95);
     }
     // The residual stream has an unbroken core, with signals moving through fixed layers.
     const core = [];
@@ -210,12 +214,12 @@
         const progress = (phase * .38 + col * .5) % 1;
         // A sparse wave of activations lights up the unchanged weight connections.
         if (columns[col].indexOf(a) % 2 === 0 && columns[col + 1].indexOf(b) % 3 === 0) {
-          dot({x: a.x + (b.x - a.x) * progress, y: a.y + (b.y - a.y) * progress}, cyan, 1.4, .8);
+          dot({x: a.x + (b.x - a.x) * progress, y: a.y + (b.y - a.y) * progress}, col ? green : blue, 1.6, .95);
         }
       }
     }
     for (const column of columns) for (const p of column) {
-      dot(p, palette[4], compact ? 2.7 : 3.5, 1);
+      dot(p, panel, compact ? 2.7 : 3.5, 1);
       context.beginPath();
       context.arc(p.x, p.y, compact ? 2.7 : 3.5, 0, Math.PI * 2);
       context.strokeStyle = violet;
@@ -256,7 +260,7 @@
     // Mark where the two states enter each shared downstream layer.
     for (const layer of layers.filter(layer => layer.index >= 4)) {
       for (const [p,color] of [[layer.original,cyan],[layer.changed,pink]]) {
-        dot(p,palette[4],4.5,1);
+        dot(p,panel,4.5,1);
         dot(p,color,2.5,1);
       }
     }

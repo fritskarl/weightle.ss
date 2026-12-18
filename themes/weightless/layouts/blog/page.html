@@ -13,7 +13,10 @@
   <header class="post-head">
     <a class="back" href="{{ .Parent.RelPermalink }}">← All posts</a>
     <h1>{{ .Title }}</h1>
-    <div class="entry-meta">{{ partial "byline.html" . }}</div>
+    <div class="entry-meta">
+      {{ partial "byline.html" . }}
+      {{ with .Params.original_url }}<a href="{{ . }}">Originally published on {{ (urls.Parse .).Hostname | strings.TrimPrefix "www." }} ↗</a>{{ end }}
+    </div>
   </header>
   <div class="post-layout">
     <div class="prose">{{ .Content }}</div>

@@ -1,28 +1,28 @@
 // Escape closes the innermost disclosure and returns focus to its button.
 (function () {
   var nav = document.querySelector("nav"), btn = document.getElementById("nav-toggle");
-  var writing = document.getElementById("writing-toggle");
+  var resources = document.getElementById("resources-toggle");
   function setOpen(open) {
-    if (!open) writing.setAttribute("aria-expanded", "false");
+    if (!open) resources.setAttribute("aria-expanded", "false");
     nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
   btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
-  writing.addEventListener("click", function () {
-    writing.setAttribute("aria-expanded", String(writing.getAttribute("aria-expanded") !== "true"));
+  resources.addEventListener("click", function () {
+    resources.setAttribute("aria-expanded", String(resources.getAttribute("aria-expanded") !== "true"));
   });
   function dismiss(e) {
     if (!nav.contains(e.target) || e.target.closest("a") && e.type === "click") setOpen(false);
-    else if (!writing.parentElement.contains(e.target)) writing.setAttribute("aria-expanded", "false");
+    else if (!resources.parentElement.contains(e.target)) resources.setAttribute("aria-expanded", "false");
   }
   document.addEventListener("click", dismiss);
   document.addEventListener("focusin", dismiss);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (writing.getAttribute("aria-expanded") === "true") {
-      writing.setAttribute("aria-expanded", "false");
-      writing.focus();
+    if (resources.getAttribute("aria-expanded") === "true") {
+      resources.setAttribute("aria-expanded", "false");
+      resources.focus();
     } else if (nav.classList.contains("open")) {
       setOpen(false);
       btn.focus();

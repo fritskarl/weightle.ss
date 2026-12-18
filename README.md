@@ -28,6 +28,16 @@ Report the hardware, model version, and sample size alongside the result.
 
 Use `draft: true` while writing. Drafts and future-dated posts stay out of the production build, including [the blog feed](https://weightle.ss/blog/index.xml). Files in this public repository remain visible on GitHub. Never include credentials or private data. Raw HTML is disabled in Markdown.
 
+## Talk slides
+
+Edit the slides and speaker notes in [content/slides/index.html](content/slides/index.html).
+The same folder holds the artwork, fonts, styles, controls, prebuilt interactive diagrams and licenses.
+Hugo produces one self-contained presentation at `/slides/`. Both color modes use the same slides
+and share the website's theme preference. No separate talk checkout, Node build or PDF export is needed.
+
+Preview at <http://localhost:1313/slides/>. Use the arrow keys to navigate, `N` for notes and `P` to print.
+Keep numbered links such as `/slides/#39` (the forward-pass diagram) stable when editing.
+
 ## Preview and build
 
 Install [Hugo 0.160.1](https://github.com/gohugoio/hugo/releases/tag/v0.160.1) to match CI. No Node.js or theme submodule is required.
