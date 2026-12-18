@@ -7,6 +7,8 @@
 .love-mosaic .love-author img { width: 36px; height: 36px; }
 .love-mosaic .love-author strong { font-size: 14px; }
 .love-mosaic :is(.love-author, .love-source) { font-size: 12px; }
+.love-context { color: var(--muted); font: 13px/1.45 var(--sans); }
+.love-context + blockquote { margin-top: -6px; }
 a.love-card {
   display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2vw, 26px);
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;

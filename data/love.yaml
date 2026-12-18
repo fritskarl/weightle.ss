@@ -38,6 +38,20 @@
   date: '2026-12-17'
   quote: 'Some very interesting stuff is cooking for the local AI community, stay tuned!'
 
+- name: unprompted
+  handle: unpromptedconf
+  id: '2105733826559271170'
+  date: '2026-10-01'
+  quote: 'A first look at ten [un]prompted talks:'
+  more: '… Matt Suiche @msuiche (Tolmo): “Weightless: Abliteration Without the Weights”'
+  photo: 'The first ten talks announced for [un]prompted II, October 27–29 in San Francisco.'
+
+- name: Greg Glazewski
+  handle: Greg_GL_87
+  id: '2114369099534876759'
+  date: '2026-10-25'
+  quote: "a separate vector file you can switch off is the first version of this i'd actually load on my own machine"
+
 - name: いずみ
   handle: w0rldisy0urz
   id: '2133916663800336880'
@@ -52,6 +66,19 @@
   quote: 'Weightless abliteration opt-in on Qwen4 35B-A3B for a single RTX 5090! Great work by @msuiche'
   photo: 'Herlon’s Qwen4 benchmark on an RTX 5090, showing 419 tokens per second at single-user decode.'
 
+- name: Alexey Fateev
+  handle: superalesha
+  id: '2114362034779250942'
+  date: '2026-10-25'
+  quote: 'When I published GLM-5.3 Flash, the quants were the originals byte for byte, and the refusal edit lived in a separate vector file. You can see exactly what changed and turn it off with 1 flag.'
+
+- name: Md Ismail Šojal
+  handle: 0x0SojalSec
+  id: '2126816429760811119'
+  date: '2026-11-28'
+  quote: 'The first per-execution-step GLP control vector for Inkling-2-Mini’s looped transformer.'
+  photo: 'The Inkling-2-Mini GLP-48 model card describing the 48 execution steps.'
+
 - name: wolfie
   handle: wolfie_
   id: '2130082209164083234'
@@ -64,6 +91,28 @@
   date: '2026-12-15'
   quote: 'The GLP approach looks pretty cool though.'
 
+- name: Herlon Aguiar
+  handle: mxfp0
+  id: '2131779593753301054'
+  date: '2026-12-12'
+  quote: 'Another great thing: Cyber GLP http://weighle.ss still works!'
+  photo: 'Comparison of Swift Qwen4 and JMNI across 75 coding turns on one RTX 5090.'
+
+- name: Jim McPherson
+  handle: JamesMcPherson
+  id: '2130270855464640514'
+  date: '2026-12-08'
+  context: 'On the Qwen4 release'
+  quote: 'If you have any GPU resources at all, you should give it a try!'
+  more: '… Having an AI that always does what you ask, without steering by the trainers is really useful... also dangerous.'
+
+- name: Egret
+  handle: egretsmite
+  id: '2132474678954623138'
+  date: '2026-12-14'
+  context: 'On DeepSeek V4.1 Flash 1214'
+  quote: 'waiting for weighless'
+
 - name: David Naylor
   handle: _David_Naylor
   id: '2115486660775596153'
@@ -72,12 +121,61 @@
   more: 'https://Weightle.ss seems timely given all the model backdooring talk'
   photo: 'Matt Suiche presenting the residual stream diagram to the audience at [un]prompted.'
 
+- name: degen128
+  handle: degen128
+  id: '2121254208775278864'
+  date: '2026-11-13'
+  quote: 'Right now, spark-ds41f candidate-54 is one of my top picks for running DeepSeek V4.1 Flash in TP4.'
+  more: 'I rebuilt it from source and tested it across all four Sparks with GLP steering enabled.'
+
+- name: いずみ
+  handle: w0rldisy0urz
+  id: '2133913684519071877'
+  date: '2026-12-18'
+  lang: ja
+  quote: '本当にありがとう。weightlessも楽しみにしてます'
+
+- name: Christopher Owen
+  handle: christopherowen
+  id: '2114472338389410097'
+  date: '2026-10-25'
+  quote: "weightless abliteration (GLP steering). It edits the activations, not the weights. Off by default. Auditable. Won't hack you."
+  photo: 'The spark-ds41f-1025 release announcement with DeepSeek V4.1 Flash benchmark results.'
+
+- name: Jackie Singh
+  handle: HackingButLegal
+  id: '2130272676933472672'
+  date: '2026-12-08'
+  quote: '"Cyber GLP" is so funny, help'
+
 - name: SpeederX
   handle: SpeederXLab
   id: '2132787106342646024'
   date: '2026-12-15'
   quote: 'This was exactly what I was asking about in the other post'
   more: '… I will try to see that, I have also to try directional steering. We need symmetric defence capabilities'
+
+- name: David Dalcu
+  handle: ddalcu
+  id: '2133819933997895980'
+  date: '2026-12-18'
+  context: 'GLP steering in MLX-Serve'
+  photo: 'Qwen4 model settings with GLP steering enabled, a per-layer vector selected and strength set to the file default.'
+
+- name: KimSunIl
+  handle: ksuniri
+  id: '2119403806916292796'
+  date: '2026-11-08'
+  lang: ko
+  quote: 'GLP (GGUF Layer Projection) 포맷: 레이어별 unit direction 벡터만 담은 파일, 478KB~3MB'
+
+- name: Zbigniew Majewski
+  handle: majewskizby
+  id: '2133261741337288836'
+  date: '2026-12-16'
+  context: 'The ds41-fast v0.6.0 release'
+  quote: 'Coming in: Vision, Weightless GLP (optional ablit) and switchless ring.'
+  photo: 'ds41-fast benchmark results on four DGX Sparks.'
 
 - name: Tolmo
   handle: TolmoHQ
@@ -97,6 +195,34 @@
   id: '2123813644483932545'
   date: '2026-11-20'
   quote: 'The approach of http://weightle.ss to focus on the cyber refusals removal rather than removing morality makes it the winner for my usage.'
+
+- name: David Naylor
+  handle: _David_Naylor
+  id: '2115487671418261566'
+  date: '2026-10-28'
+  context: 'Slides from [un]prompted II'
+  quote: 'https://Weightle.ss/slides'
+
+- name: k.
+  handle: kylebamboo
+  id: '2130640800166154291'
+  date: '2026-12-09'
+  context: 'On the Qwen4 GLP release'
+  quote: 'How about some weights for security focus next'
+
+- name: Herlon Aguiar
+  handle: mxfp0
+  id: '2130235374643392524'
+  date: '2026-12-08'
+  quote: 'Qwen4-35B-A3B on one RTX 5090 (32 GB) now defaults to inline NVFP4 KV cache (matching QAT):'
+  more: '… Opt-in Cyber GLP steering (by https://weightle.ss)'
+  photo: 'Qwen4 on a single RTX 5090 with opt-in GLP steering and 452 tokens per second at single-user decode.'
+
+- name: Christopher Owen
+  handle: christopherowen
+  id: '2133914163562881408'
+  date: '2026-12-18'
+  quote: 'did you notice that there is a new GLP v4 spec from https://weightle.ss? I did :)'
 
 - name: Maike
   handle: m7jazin
@@ -123,6 +249,21 @@
   id: '2123764423600861612'
   date: '2026-11-20'
   quote: 'http://weightle.ss steering on GLP Spec v3, chosen per request. Thank you @msuiche.'
+
+- name: David Dalcu
+  handle: ddalcu
+  id: '2132352707000258657'
+  date: '2026-12-14'
+  context: 'Announcing two MLX-Serve integrations'
+  quote: 'A lot of people have been asking me about adding uncensored models, well now you have two ways to do it, without having to download dangerous weights.'
+  more: '… The GUI / easier way by @msuiche'
+
+- name: (T)
+  handle: testererr
+  id: '2132825733567295489'
+  date: '2026-12-15'
+  context: 'On the DeepSeek V4.1 GLP vector'
+  quote: 'How about just-in-time application of this?'
 
 - name: Laurence
   handle: LaurencePostrv
