@@ -25,12 +25,16 @@
         <h2 class="kicker">On this page</h2>
         {{ .TableOfContents }}
       {{ end }}
-      <a href="{{ site.Params.repository }}/edit/main/content/{{ .File.Path }}">Suggest an edit ↗</a>
+      {{ if not site.Params.repositoryPrivate }}
+        <a href="{{ site.Params.repository }}/edit/main/content/{{ .File.Path }}">Suggest an edit ↗</a>
+      {{ end }}
     </aside>
   </div>
   <div class="journal-actions post-links">
     <a href="{{ .Parent.RelPermalink }}">← All posts</a>
-    <a href="{{ site.Params.repository }}#contribute-a-post">Contribute a post ↗</a>
+    {{ if not site.Params.repositoryPrivate }}
+      <a href="{{ site.Params.repository }}#contribute-a-post">Contribute a post ↗</a>
+    {{ end }}
   </div>
 </article>
 {{ end }}

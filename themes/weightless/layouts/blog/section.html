@@ -6,7 +6,9 @@
       <p>{{ .Description }}</p>
     </div>
     <div class="journal-actions">
-      <a href="{{ site.Params.repository }}#contribute-a-post">Contribute a post <span aria-hidden="true">↗</span></a>
+      {{ if not site.Params.repositoryPrivate }}
+        <a href="{{ site.Params.repository }}#contribute-a-post">Contribute a post <span aria-hidden="true">↗</span></a>
+      {{ end }}
       {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
     </div>
   </header>

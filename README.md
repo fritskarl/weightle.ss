@@ -26,7 +26,7 @@ A short first response can hide a long wait for the next token.
 Report the hardware, model version, and sample size alongside the result.
 ```
 
-Use `draft: true` while writing. Drafts and future-dated posts stay out of the production build, including [the blog feed](https://weightle.ss/blog/index.xml). Files in this public repository remain visible on GitHub. Never include credentials or private data. Raw HTML is disabled in Markdown.
+Use `draft: true` while writing. Drafts and future-dated posts stay out of the production build, including [the blog feed](https://weightle.ss/blog/index.xml). Anyone with repository access can still read drafts. Never include credentials or private data. Raw HTML is disabled in Markdown.
 
 ## Talk slides
 
@@ -53,4 +53,4 @@ Open <http://localhost:1313/blog/>. Check both color themes, narrow screens, lin
 hugo build --panicOnWarning --printPathWarnings
 ```
 
-Hugo writes the static site to `public/`. The pull request workflow only builds the site; it does not publish to production.
+Hugo writes the static site to `public/`. Pull requests run build checks without deployment credentials. A push to `main` automatically publishes the latest passing production build. Contribution links appear on the next build after the repository becomes public.
