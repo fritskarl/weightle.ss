@@ -1,7 +1,7 @@
 ---
 title: Why a GLP v4 file still says GGUF v3
 date: 2026-12-16
-draft: true
+draft: false
 author: Weightless
 description: A file inspector and a model runtime can report different version numbers for the same vector. Both can be right.
 ---
