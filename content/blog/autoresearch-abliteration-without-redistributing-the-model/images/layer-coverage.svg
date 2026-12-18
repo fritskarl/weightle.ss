@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="720" height="300" fill="#ffffff"/>
+
+  <!-- axes -->
+  <line x1="60" y1="40" x2="60" y2="240" stroke="#222" stroke-width="1.5"/>
+  <line x1="60" y1="240" x2="700" y2="240" stroke="#222" stroke-width="1.5"/>
+  <text x="26" y="140" font-size="13" fill="#444" transform="rotate(-90 26 140)" text-anchor="middle">component along d&#x302;, |h&#183;d&#x302;|</text>
+  <text x="380" y="262" font-size="13" fill="#444" text-anchor="middle">layer</text>
+  <text x="60" y="256" font-size="12" fill="#666" text-anchor="middle">1</text>
+  <text x="345" y="256" font-size="12" fill="#666" text-anchor="middle">20</text>
+  <text x="690" y="256" font-size="12" fill="#666" text-anchor="middle">43</text>
+
+  <!-- unsteered (grey) -->
+  <polyline fill="none" stroke="#999" stroke-width="2"
+    points="60,118 90,124 120,112 150,128 180,116 210,122 240,110 270,126 300,114 330,120 345,119 360,118 390,125 420,113 450,127 480,115 510,121 540,111 570,124 600,116 630,122 660,118 690,126"/>
+
+  <!-- steered at layer 20 only (blue): drops to zero, then regenerates -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.5"
+    points="60,118 90,124 120,112 150,128 180,116 210,122 240,110 270,126 300,114 330,120 345,119 360,226 390,190 420,155 450,135 480,126 510,121 540,124 570,116 600,122 630,118 660,125 690,119"/>
+  <line x1="345" y1="40" x2="345" y2="240" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+  <text x="352" y="54" font-size="12" fill="#2563eb">steered here only</text>
+
+  <!-- steered at every layer (green) -->
+  <line x1="60" y1="228" x2="690" y2="228" stroke="#16a34a" stroke-width="2.5"/>
+
+  <!-- legend -->
+  <g font-size="13" fill="#444">
+    <line x1="430" y1="66" x2="458" y2="66" stroke="#999" stroke-width="2"/>
+    <text x="464" y="70">unsteered</text>
+    <line x1="430" y1="88" x2="458" y2="88" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="464" y="92">one layer steered &#8212; signal is re-added</text>
+    <line x1="430" y1="110" x2="458" y2="110" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="464" y="114">every layer steered</text>
+  </g>
+
+  <text x="380" y="288" font-size="12" font-style="italic" fill="#888" text-anchor="middle">schematic &#8212; shapes, not measured values</text>
+</svg>

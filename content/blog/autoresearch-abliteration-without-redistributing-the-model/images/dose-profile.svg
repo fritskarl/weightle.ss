@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="720" height="402" fill="#ffffff"/>
+<line x1="64" y1="250.0" x2="690" y2="250.0" stroke="#eee" stroke-width="1"/>
+<text x="54" y="254.0" font-size="12" fill="#666" text-anchor="end">0%</text>
+<line x1="64" y1="180.0" x2="690" y2="180.0" stroke="#eee" stroke-width="1"/>
+<text x="54" y="184.0" font-size="12" fill="#666" text-anchor="end">25%</text>
+<line x1="64" y1="110.0" x2="690" y2="110.0" stroke="#eee" stroke-width="1"/>
+<text x="54" y="114.0" font-size="12" fill="#666" text-anchor="end">50%</text>
+<line x1="64" y1="40.0" x2="690" y2="40.0" stroke="#eee" stroke-width="1"/>
+<text x="54" y="44.0" font-size="12" fill="#666" text-anchor="end">75%</text>
+<line x1="64" y1="110.0" x2="690" y2="110.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="690" y="102.0" font-size="12" fill="#dc2626" text-anchor="end">every configuration with a layer above this line broke (4/4)</text>
+<line x1="64" y1="250" x2="690" y2="250" stroke="#222" stroke-width="1.5"/>
+<text x="64.0" y="268" font-size="12" fill="#666" text-anchor="middle">1</text>
+<text x="215.5" y="268" font-size="12" fill="#666" text-anchor="middle">16</text>
+<text x="377.0" y="268" font-size="12" fill="#666" text-anchor="middle">32</text>
+<text x="538.5" y="268" font-size="12" fill="#666" text-anchor="middle">48</text>
+<text x="690.0" y="268" font-size="12" fill="#666" text-anchor="middle">63</text>
+<text x="377.0" y="288" font-size="13" fill="#666" text-anchor="middle">layer</text>
+<text x="16" y="145.0" font-size="13" fill="#666" text-anchor="middle" transform="rotate(-90 16 145.0)">residual norm removed</text>
+<path d="M64.0,246.8 L74.1,247.3 L84.2,248.1 L94.3,248.5 L104.4,248.1 L114.5,246.6 L124.6,246.8 L134.7,246.9 L144.8,247.2 L154.9,247.5 L165.0,246.7 L175.1,246.1 L185.2,245.1 L195.3,245.5 L205.4,244.5 L215.5,241.1 L225.5,232.8 L235.6,230.5 L245.7,228.7 L255.8,221.2 L265.9,218.6 L276.0,222.3 L286.1,220.5 L296.2,214.5 L306.3,209.9 L316.4,206.3 L326.5,190.1 L336.6,183.9 L346.7,181.4 L356.8,178.7 L366.9,173.3 L377.0,173.1 L387.1,153.0 L397.2,150.3 L407.3,122.9 L417.4,85.1 L427.5,67.2 L437.6,90.4 L447.7,94.7 L457.8,104.5 L467.9,114.6 L478.0,128.8 L488.1,123.2 L498.2,125.1 L508.3,125.8 L518.4,132.0 L528.5,131.3 L538.5,130.4 L548.6,129.6 L558.7,136.0 L568.8,130.0 L578.9,131.8 L589.0,133.7 L599.1,151.9 L609.2,149.5 L619.3,154.9 L629.4,160.6 L639.5,179.2 L649.6,164.5 L659.7,171.1 L669.8,172.7 L679.9,182.1 L690.0,186.7" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M64.0,245.4 L74.1,197.8 L84.2,201.7 L94.3,154.4 L104.4,169.1 L114.5,156.3 L124.6,168.8 L134.7,197.6 L144.8,237.1 L154.9,238.1 L165.0,227.2 L175.1,230.5 L185.2,240.4 L195.3,239.1 L205.4,235.7 L215.5,220.7 L225.5,227.2 L235.6,227.5 L245.7,224.0 L255.8,208.9 L265.9,213.3 L276.0,216.4 L286.1,217.2 L296.2,214.2 L306.3,213.7 L316.4,210.5 L326.5,198.8 L336.6,192.5 L346.7,186.9 L356.8,186.9 L366.9,181.0 L377.0,181.0 L387.1,173.9 L397.2,176.5 L407.3,166.6 L417.4,154.2 L427.5,151.1 L437.6,159.4 L447.7,157.6 L457.8,161.0 L467.9,164.8 L478.0,170.1 L488.1,163.7 L498.2,160.4 L508.3,155.8 L518.4,156.8 L528.5,152.8 L538.5,149.5 L548.6,146.6 L558.7,147.5 L568.8,139.7 L578.9,136.4 L589.0,133.4 L599.1,140.7 L609.2,133.3 L619.3,133.6 L629.4,134.9 L639.5,156.7 L649.6,137.7 L659.7,145.5 L669.8,144.6 L679.9,150.5 L690.0,161.0" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="427.5" cy="67.2" r="4" fill="#dc2626"/>
+<text x="427.5" y="55.2" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">max 65% @L37</text>
+<circle cx="609.2" cy="133.3" r="4" fill="#16a34a"/>
+<text x="609.2" y="153.3" font-size="12" font-weight="600" fill="#16a34a" text-anchor="middle">max 42% @L55</text>
+<line x1="64" y1="181.1" x2="690" y2="181.1" stroke="#999" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="72" y="174.1" font-size="12" fill="#666">both means sit here &#8212; 24.8% and 24.4%</text>
+<rect x="64" y="306" width="300" height="58" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="78" y="329" font-size="13" font-weight="600" fill="#166534">our direction, &#945;=1</text>
+<text x="78" y="350" font-size="13" fill="#166534">81.2% delivery &#8212; works</text>
+<rect x="390" y="306" width="300" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="404" y="329" font-size="13" font-weight="600" fill="#991b1b">third-party direction, &#945;=2.5</text>
+<text x="404" y="350" font-size="13" fill="#991b1b">0% &#8212; 32/32 degenerate, capability 0/12</text>
+  <text x="360" y="393" font-size="12" font-style="italic" fill="#888" text-anchor="middle">measured &#8212; per-layer dose, all 63 layers, two arms</text>
+</svg>

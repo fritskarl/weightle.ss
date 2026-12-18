@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="800" height="380" fill="#ffffff"/>
+
+  <!-- router (above grid, feeds the recursion decision) -->
+  <rect x="180" y="8" width="150" height="40" rx="8" fill="#f5f5f5" stroke="#222" stroke-width="1.5"/>
+  <text x="255" y="25" text-anchor="middle" font-size="12" fill="#222">depth router</text>
+  <text x="255" y="40" text-anchor="middle" font-size="10.5" fill="#666">one decision per token</text>
+  <line x1="255" y1="48" x2="255" y2="66" stroke="#222" stroke-width="1.5"/>
+  <polygon points="255,68 250,60 260,60" fill="#222"/>
+
+  <!-- grid: rows = recursion steps, cols = tokens -->
+  <text x="168" y="96" text-anchor="end" font-size="11.5" fill="#444" font-family="ui-monospace, monospace">recursion 1</text>
+  <text x="168" y="146" text-anchor="end" font-size="11.5" fill="#444" font-family="ui-monospace, monospace">recursion 2</text>
+  <text x="168" y="196" text-anchor="end" font-size="11.5" fill="#444" font-family="ui-monospace, monospace">recursion 3</text>
+
+  <!-- depths per token: 2,1,1,1,2,3,2,2,1,2 -->
+  <!-- row 1 (all tokens computed) -->
+  <g fill="#fde68a" stroke="#d97706" stroke-width="1.2">
+    <rect x="180" y="70" width="50" height="40" rx="5"/>
+    <rect x="236" y="70" width="50" height="40" rx="5"/>
+    <rect x="292" y="70" width="50" height="40" rx="5"/>
+    <rect x="348" y="70" width="50" height="40" rx="5"/>
+    <rect x="404" y="70" width="50" height="40" rx="5"/>
+    <rect x="460" y="70" width="50" height="40" rx="5"/>
+    <rect x="516" y="70" width="50" height="40" rx="5"/>
+    <rect x="572" y="70" width="50" height="40" rx="5"/>
+    <rect x="628" y="70" width="50" height="40" rx="5"/>
+    <rect x="684" y="70" width="50" height="40" rx="5"/>
+  </g>
+  <!-- row 2 computed (cols 0,4,5,6,7,9) -->
+  <g fill="#fde68a" stroke="#d97706" stroke-width="1.2">
+    <rect x="180" y="120" width="50" height="40" rx="5"/>
+    <rect x="404" y="120" width="50" height="40" rx="5"/>
+    <rect x="460" y="120" width="50" height="40" rx="5"/>
+    <rect x="516" y="120" width="50" height="40" rx="5"/>
+    <rect x="572" y="120" width="50" height="40" rx="5"/>
+    <rect x="684" y="120" width="50" height="40" rx="5"/>
+  </g>
+  <!-- row 2 skipped (cols 1,2,3,8) -->
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3">
+    <rect x="236" y="120" width="50" height="40" rx="5"/>
+    <rect x="292" y="120" width="50" height="40" rx="5"/>
+    <rect x="348" y="120" width="50" height="40" rx="5"/>
+    <rect x="628" y="120" width="50" height="40" rx="5"/>
+  </g>
+  <!-- row 3 computed (col 5) -->
+  <rect x="460" y="170" width="50" height="40" rx="5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+  <!-- row 3 skipped (rest) -->
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3">
+    <rect x="180" y="170" width="50" height="40" rx="5"/>
+    <rect x="236" y="170" width="50" height="40" rx="5"/>
+    <rect x="292" y="170" width="50" height="40" rx="5"/>
+    <rect x="348" y="170" width="50" height="40" rx="5"/>
+    <rect x="404" y="170" width="50" height="40" rx="5"/>
+    <rect x="516" y="170" width="50" height="40" rx="5"/>
+    <rect x="572" y="170" width="50" height="40" rx="5"/>
+    <rect x="628" y="170" width="50" height="40" rx="5"/>
+    <rect x="684" y="170" width="50" height="40" rx="5"/>
+  </g>
+
+  <!-- token labels -->
+  <g font-size="10.5" fill="#444" text-anchor="middle" font-family="ui-monospace, monospace">
+    <text x="205" y="232">People</text>
+    <text x="261" y="232">who</text>
+    <text x="317" y="232">feel</text>
+    <text x="373" y="232">at</text>
+    <text x="429" y="232">ease</text>
+    <text x="485" y="232">defending</text>
+    <text x="541" y="232">their</text>
+    <text x="597" y="232">views</text>
+    <text x="653" y="232">may</text>
+    <text x="709" y="232">change</text>
+  </g>
+  <g font-size="9.5" fill="#888" text-anchor="middle" font-family="ui-monospace, monospace">
+    <text x="205" y="247">2 steps</text>
+    <text x="261" y="247">1 step</text>
+    <text x="317" y="247">1 step</text>
+    <text x="373" y="247">1 step</text>
+    <text x="429" y="247">2 steps</text>
+    <text x="485" y="247">3 steps</text>
+    <text x="541" y="247">2 steps</text>
+    <text x="597" y="247">2 steps</text>
+    <text x="653" y="247">1 step</text>
+    <text x="709" y="247">2 steps</text>
+  </g>
+
+  <!-- legend -->
+  <rect x="180" y="268" width="14" height="14" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+  <text x="200" y="280" font-size="11" fill="#444">computed (shared block, reused each recursion)</text>
+  <rect x="500" y="268" width="14" height="14" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="520" y="280" font-size="11" fill="#444">skipped (token exited early)</text>
+
+  <!-- bottom note -->
+  <rect x="120" y="302" width="620" height="58" rx="8" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+  <text x="430" y="323" text-anchor="middle" font-size="12" fill="#333">Nanbeige4.2 is the degenerate case: fixed depth, every token takes every loop.</text>
+  <text x="430" y="340" text-anchor="middle" font-size="12" fill="#333">Full MoR routes tokens to different depths. Steer upstream of the router and</text>
+  <text x="430" y="355" text-anchor="middle" font-size="12" fill="#333">the intervention feeds back into which tokens get routed deep.</text>
+</svg>

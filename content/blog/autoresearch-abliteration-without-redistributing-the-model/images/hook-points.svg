@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="720" height="374" fill="#ffffff"/>
+
+  <!-- ============ A: clean one writer ============ -->
+  <text x="30" y="28" font-size="14" font-weight="600" fill="#991b1b">clean one writer</text>
+
+  <line x1="30" y1="96" x2="330" y2="96" stroke="#ddd" stroke-width="14" stroke-linecap="round"/>
+  <text x="30" y="126" font-size="11" fill="#666">residual in</text>
+
+  <circle cx="112" cy="96" r="13" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+  <text x="112" y="101" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">&#8709;</text>
+  <text x="112" y="70" font-size="11" fill="#dc2626" text-anchor="middle">attention</text>
+  <text x="112" y="58" font-size="11" fill="#dc2626" text-anchor="middle">cleaned</text>
+
+  <circle cx="196" cy="96" r="13" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="196" y="101" font-size="13" fill="#222" text-anchor="middle">+</text>
+  <text x="196" y="58" font-size="11" fill="#222" text-anchor="middle">MLP writes</text>
+  <text x="196" y="70" font-size="11" fill="#222" text-anchor="middle">it back</text>
+
+  <circle cx="272" cy="96" r="13" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="272" y="101" font-size="13" fill="#222" text-anchor="middle">+</text>
+  <text x="272" y="58" font-size="11" fill="#222" text-anchor="middle">residual</text>
+  <text x="272" y="70" font-size="11" fill="#222" text-anchor="middle">carried it</text>
+
+  <text x="344" y="92" font-size="11" fill="#991b1b">component survives</text>
+  <text x="344" y="106" font-size="11" fill="#991b1b">the layer</text>
+  <text x="30" y="150" font-size="13" font-weight="600" fill="#991b1b">34.0% refusal remaining</text>
+
+  <!-- ============ B: clean the sum ============ -->
+  <text x="30" y="206" font-size="14" font-weight="600" fill="#166534">clean the accumulated sum</text>
+
+  <line x1="30" y1="274" x2="330" y2="274" stroke="#ddd" stroke-width="14" stroke-linecap="round"/>
+
+  <circle cx="112" cy="274" r="13" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="112" y="279" font-size="13" fill="#222" text-anchor="middle">+</text>
+  <text x="112" y="248" font-size="11" fill="#222" text-anchor="middle">attention</text>
+
+  <circle cx="196" cy="274" r="13" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="196" y="279" font-size="13" fill="#222" text-anchor="middle">+</text>
+  <text x="196" y="248" font-size="11" fill="#222" text-anchor="middle">MLP / experts</text>
+
+  <circle cx="272" cy="274" r="13" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="272" y="279" font-size="13" fill="#222" text-anchor="middle">+</text>
+  <text x="272" y="248" font-size="11" fill="#222" text-anchor="middle">residual</text>
+
+  <line x1="340" y1="274" x2="384" y2="274" stroke="#888" stroke-width="1.5" marker-end="url(#arrH)"/>
+  <circle cx="404" cy="274" r="15" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="404" y="279" font-size="13" font-weight="600" fill="#16a34a" text-anchor="middle">&#8709;</text>
+  <text x="404" y="248" font-size="11" font-weight="600" fill="#16a34a" text-anchor="middle">clean HERE</text>
+  <text x="428" y="279" font-size="12" fill="#166534">nothing left to re-add</text>
+  <text x="30" y="326" font-size="13" font-weight="600" fill="#166534">3.8% refusal remaining &#8212; 9&#215; better, same direction, same &#945;</text>
+
+  <!-- separator -->
+  <line x1="30" y1="172" x2="690" y2="172" stroke="#eee" stroke-width="1.5"/>
+
+  <!-- side note -->
+  <rect x="470" y="40" width="220" height="112" rx="8" fill="#fafafa" stroke="#ccc" stroke-width="1.5"/>
+  <text x="486" y="64" font-size="12" font-weight="600" fill="#222">why this matters for format</text>
+  <text x="486" y="86" font-size="11.5" fill="#666">a weight edit can only reach</text>
+  <text x="486" y="104" font-size="11.5" fill="#666">one writer &#8212; the top row.</text>
+  <text x="486" y="126" font-size="11.5" fill="#666">The accumulated sum is not</text>
+  <text x="486" y="144" font-size="11.5" fill="#666">any matmul&#8217;s output.</text>
+  <text x="360" y="365" font-size="12" font-style="italic" fill="#888" text-anchor="middle">layout illustrative; the percentages are measured</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="720" height="368" fill="#ffffff"/>
+
+  <!-- LEFT: one concept per coordinate -->
+  <text x="30" y="30" font-size="15" font-weight="600" fill="#222">one concept per coordinate</text>
+  <text x="30" y="50" font-size="13" fill="#666">strictly orthogonal &#8212; and you run out</text>
+
+  <line x1="120" y1="220" x2="120" y2="86" stroke="#222" stroke-width="2"/>
+  <line x1="120" y1="220" x2="254" y2="220" stroke="#222" stroke-width="2"/>
+  <line x1="120" y1="220" x2="58" y2="272" stroke="#222" stroke-width="2"/>
+  <text x="112" y="80" font-size="12" fill="#666">French</text>
+  <text x="258" y="224" font-size="12" fill="#666">refusal</text>
+  <text x="20" y="288" font-size="12" fill="#666">sarcasm</text>
+
+  <text x="30" y="312" font-size="13" fill="#dc2626">capacity: 5120 concepts, hard ceiling</text>
+
+  <!-- RIGHT: superposition -->
+  <text x="400" y="30" font-size="15" font-weight="600" fill="#222">directions, nearly orthogonal</text>
+  <text x="400" y="50" font-size="13" fill="#666">room for far more than 5120</text>
+
+  <g stroke="#16a34a" stroke-width="1.6" opacity="0.75">
+    <line x1="530" y1="180" x2="530" y2="82"/>
+    <line x1="530" y1="180" x2="612" y2="126"/>
+    <line x1="530" y1="180" x2="628" y2="180"/>
+    <line x1="530" y1="180" x2="610" y2="238"/>
+    <line x1="530" y1="180" x2="556" y2="272"/>
+    <line x1="530" y1="180" x2="470" y2="268"/>
+    <line x1="530" y1="180" x2="436" y2="216"/>
+    <line x1="530" y1="180" x2="432" y2="152"/>
+    <line x1="530" y1="180" x2="466" y2="94"/>
+    <line x1="530" y1="180" x2="576" y2="90"/>
+    <line x1="530" y1="180" x2="596" y2="104"/>
+    <line x1="530" y1="180" x2="452" y2="240"/>
+  </g>
+  <circle cx="530" cy="180" r="3" fill="#222"/>
+
+  <text x="400" y="312" font-size="13" fill="#16a34a">two random directions in 5120-d: cos &#8776; 1/&#8730;5120 &#8776; 0.014</text>
+
+  <line x1="360" y1="66" x2="360" y2="290" stroke="#eee" stroke-width="1.5"/>
+
+  <text x="360" y="326" font-size="12" font-style="italic" fill="#999" text-anchor="middle">in high dimensions, almost-perpendicular is the default &#8212; which is what makes a difference of means work</text>
+  <text x="360" y="359" font-size="12" font-style="italic" fill="#888" text-anchor="middle">diagram &#8212; geometry is illustrative</text>
+</svg>

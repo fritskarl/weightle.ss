@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <text x="30" y="32" font-size="16" font-weight="bold" fill="#1a1a1a">Where the projection used to live, and why that spot is gone</text>
+  <text x="30" y="52" font-size="12" fill="#777777">read each lane left to right, in the order the tensors flow</text>
+
+  <!-- LANE A -->
+  <text x="30" y="88" font-size="12.5" font-weight="bold" fill="#1a1a1a">before — one residual stream (DeepSeek V4 0731, Qwen, GLM, Llama)</text>
+  <rect x="30" y="102" width="130" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="44" y="122" font-size="12" fill="#1a1a1a">x_t vector</text>
+  <text x="44" y="138" font-size="10.5" fill="#777777">[T, H], one per token</text>
+  <line x1="160" y1="125" x2="196" y2="125" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="198,125 190,121 190,129" fill="#666666"/>
+  <rect x="200" y="102" width="190" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="214" y="122" font-size="12" fill="#1a1a1a">layer i</text>
+  <text x="214" y="138" font-size="10.5" fill="#777777">attn + FFN add their writes</text>
+  <line x1="390" y1="125" x2="426" y2="125" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="428,125 420,121 420,129" fill="#666666"/>
+  <rect x="430" y="102" width="180" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="444" y="122" font-size="12" fill="#1a1a1a">h' — the stream</text>
+  <text x="444" y="138" font-size="10.5" fill="#777777">everything folded in, [T, H]</text>
+  <line x1="610" y1="125" x2="700" y2="125" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="702,125 694,121 694,129" fill="#666666"/>
+  <circle cx="655" cy="125" r="13" fill="#c0392b"/>
+  <text x="655" y="129" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="704" y="102" width="130" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="718" y="122" font-size="12" fill="#1a1a1a">layer i+1</text>
+  <text x="718" y="138" font-size="10.5" fill="#777777">reads h' directly</text>
+  <text x="480" y="176" font-size="12" font-weight="bold" fill="#c0392b">1 · GLP hook: h' &lt;- h' - alpha*(h'.d)d</text>
+  <text x="480" y="192" font-size="11" fill="#777777">one tensor, between layers — every later layer reads the steered stream</text>
+
+  <line x1="30" y1="218" x2="870" y2="218" stroke="#dddddd" stroke-width="1"/>
+
+  <!-- LANE B -->
+  <text x="30" y="248" font-size="12.5" font-weight="bold" fill="#1a1a1a">now — DeepSeek V4.1: four hyper-connection copies, fold deferred one layer</text>
+  <rect x="30" y="262" width="170" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="44" y="282" font-size="12" fill="#1a1a1a">hc stream</text>
+  <text x="44" y="298" font-size="10.5" fill="#777777">4 copies, [T, 4, 5120]</text>
+  <line x1="200" y1="285" x2="236" y2="285" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="238,285 230,281 230,289" fill="#666666"/>
+  <rect x="240" y="262" width="170" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="254" y="282" font-size="12" fill="#1a1a1a">fold — mhc_post</text>
+  <text x="254" y="298" font-size="10.5" fill="#777777">start of layer i's forward</text>
+  <line x1="410" y1="285" x2="446" y2="285" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="448,285 440,281 440,289" fill="#666666"/>
+  <circle cx="465" cy="285" r="13" fill="#c0392b"/>
+  <text x="465" y="289" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <line x1="448" y1="285" x2="480" y2="285" stroke="#666666" stroke-width="1.5"/>
+  <rect x="482" y="262" width="160" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="496" y="282" font-size="12" fill="#1a1a1a">layer i blocks</text>
+  <text x="496" y="298" font-size="10.5" fill="#777777">attn, FFN read the fold</text>
+  <line x1="642" y1="285" x2="678" y2="285" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="680,285 672,281 672,289" fill="#666666"/>
+  <rect x="682" y="262" width="190" height="46" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="696" y="282" font-size="12" fill="#1a1a1a">write waits outside</text>
+  <text x="696" y="298" font-size="10.5" fill="#777777">folds at layer i+1 instead</text>
+
+  <rect x="240" y="340" width="230" height="42" rx="6" fill="#ffffff" stroke="#999999" stroke-dasharray="4 3"/>
+  <text x="254" y="358" font-size="11.5" fill="#1a1a1a">pending FFN write of layer i-1</text>
+  <text x="254" y="373" font-size="10.5" fill="#777777">produced one layer ago, not yet in the stream</text>
+  <line x1="355" y1="340" x2="330" y2="312" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="328,308 324,316 334,314" fill="#666666"/>
+
+  <text x="500" y="352" font-size="12" font-weight="bold" fill="#c0392b">2 · the only place everything meets</text>
+  <text x="500" y="368" font-size="11" fill="#777777">between layers the stream is stale: layer i-1's write</text>
+  <text x="500" y="383" font-size="11" fill="#777777">has not entered it, and no [T, H] tensor exists at all</text>
+</svg>

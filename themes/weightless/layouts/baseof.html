@@ -12,11 +12,15 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ .Description }}">
-  <meta property="og:image" content="{{ absURL "explainer-poster.jpg" }}">
+  {{ $image := absURL "explainer-poster.jpg" }}
+  {{ with .Params.images }}
+    {{ $image = ($.Resources.Get (index . 0)).Permalink }}
+  {{ end }}
+  <meta property="og:image" content="{{ $image }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ .Description }}">
-  <meta name="twitter:image" content="{{ absURL "explainer-poster.jpg" }}">
+  <meta name="twitter:image" content="{{ $image }}">
   <link rel="icon" type="image/png" sizes="96x96" href="{{ (resources.Get "favicon.png").RelPermalink }}?v=blue-green">
   <link rel="alternate" type="application/rss+xml" title="Weightless blog" href="{{ relURL "blog/index.xml" }}">
   <script>

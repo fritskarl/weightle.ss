@@ -85,7 +85,7 @@ Oblique ReLU adds one more rule: the read probe selects the half-space. Flipping
 
 ## The stream reduction is part of the operation
 
-Hyper-connection architectures carry several residual-stream copies per token. [Spec 3 defined the fold-site hook](https://www.msuiche.com/posts/glp-spec-3-steering-deepseek-v4.1-at-the-fold/). Version 4 specifies how those copies participate in the read and write through `glp.stream_convention`:
+Hyper-connection architectures carry several residual-stream copies per token. [Spec 3 defined the fold-site hook](/blog/glp-spec-3-steering-deepseek-v4.1-at-the-fold/). Version 4 specifies how those copies participate in the read and write through `glp.stream_convention`:
 
 | Convention | Direction width | Semantics |
 |---|---:|---|

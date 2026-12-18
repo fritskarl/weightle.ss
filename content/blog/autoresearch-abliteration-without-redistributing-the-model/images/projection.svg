@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="324" fill="#ffffff"/>
+
+  <!-- Panel A: activation carries the feature -->
+  <text x="185" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#222">carries the feature</text>
+
+  <!-- d̂ axis -->
+  <line x1="70" y1="240" x2="305" y2="240" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="312" y="245" font-size="16" font-style="italic" fill="#222">d&#x302;</text>
+
+  <!-- component along d̂ -->
+  <line x1="70" y1="240" x2="192" y2="240" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <text x="131" y="264" text-anchor="middle" font-size="13" fill="#2563eb">(h&#183;d&#x302;) d&#x302;</text>
+
+  <!-- h -->
+  <line x1="70" y1="240" x2="192" y2="94" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="106" y="158" font-size="16" font-style="italic" fill="#222">h</text>
+
+  <!-- decomposition guides -->
+  <line x1="192" y1="94" x2="192" y2="240" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="70" y1="94" x2="192" y2="94" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M182,240 L182,230 L192,230" fill="none" stroke="#999" stroke-width="1.5"/>
+
+  <!-- h' -->
+  <line x1="70" y1="240" x2="70" y2="94" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <text x="50" y="162" font-size="16" font-style="italic" fill="#16a34a">h&#8242;</text>
+
+  <text x="185" y="290" text-anchor="middle" font-size="14" fill="#444">h&#8242; = h &#8722; (h&#183;d&#x302;) d&#x302;</text>
+
+  <!-- Panel B: orthogonal activation -->
+  <text x="555" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#222">orthogonal to d&#x302;</text>
+
+  <line x1="470" y1="240" x2="690" y2="240" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="697" y="245" font-size="16" font-style="italic" fill="#222">d&#x302;</text>
+
+  <line x1="470" y1="240" x2="470" y2="86" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M480,240 L480,230 L470,230" fill="none" stroke="#999" stroke-width="1.5"/>
+  <text x="484" y="130" font-size="16" font-style="italic" fill="#222">h</text>
+
+  <text x="555" y="196" text-anchor="middle" font-size="14" fill="#444">h &#8869; d&#x302; &#8658; h&#183;d&#x302; = 0</text>
+  <text x="555" y="290" text-anchor="middle" font-size="14" fill="#16a34a">subtract zero &#8212; bit-exact</text>
+  <text x="360" y="315" font-size="12" font-style="italic" fill="#888" text-anchor="middle">diagram &#8212; geometry is illustrative</text>
+</svg>

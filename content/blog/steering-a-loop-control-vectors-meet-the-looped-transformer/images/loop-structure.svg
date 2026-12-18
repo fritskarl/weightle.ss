@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="840" height="340" fill="#ffffff"/>
+
+  <!-- embed -->
+  <rect x="8" y="118" width="64" height="44" rx="8" fill="#f5f5f5" stroke="#222" stroke-width="1.5"/>
+  <text x="40" y="145" text-anchor="middle" font-size="12" fill="#222">embed</text>
+  <line x1="72" y1="140" x2="98" y2="140" stroke="#222" stroke-width="1.5"/>
+  <polygon points="100,140 92,135 92,145" fill="#222"/>
+
+  <!-- pass 1 -->
+  <rect x="100" y="60" width="250" height="130" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="225" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">Pass 1 · execution steps 0–21</text>
+
+  <rect x="112" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="135" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L0</text>
+  <line x1="158" y1="125" x2="164" y2="125" stroke="#222" stroke-width="1.2"/>
+  <polygon points="166,125 160,121 160,129" fill="#222"/>
+
+  <rect x="166" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="189" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L1</text>
+  <line x1="212" y1="125" x2="238" y2="125" stroke="#222" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <polygon points="244,125 236,121 236,129" fill="#222"/>
+
+  <rect x="246" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="269" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L21</text>
+
+  <text x="225" y="170" text-anchor="middle" font-size="10.5" fill="#666">one GLP direction per step (22 used here)</text>
+
+  <!-- inter-loop norm -->
+  <line x1="350" y1="140" x2="376" y2="140" stroke="#222" stroke-width="1.5"/>
+  <polygon points="378,140 370,135 370,145" fill="#222"/>
+  <rect x="378" y="118" width="86" height="44" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="421" y="136" text-anchor="middle" font-size="11" fill="#92400e">inter-loop</text>
+  <text x="421" y="151" text-anchor="middle" font-size="11" fill="#92400e">norm</text>
+  <line x1="464" y1="140" x2="488" y2="140" stroke="#222" stroke-width="1.5"/>
+  <polygon points="490,140 482,135 482,145" fill="#222"/>
+
+  <!-- pass 2 -->
+  <rect x="490" y="60" width="250" height="130" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="615" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534">Pass 2 · execution steps 22–43</text>
+
+  <rect x="502" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="525" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L0</text>
+  <line x1="548" y1="125" x2="554" y2="125" stroke="#222" stroke-width="1.2"/>
+  <polygon points="556,125 550,121 550,129" fill="#222"/>
+
+  <rect x="556" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="579" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L1</text>
+  <line x1="602" y1="125" x2="628" y2="125" stroke="#222" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <polygon points="634,125 626,121 626,129" fill="#222"/>
+
+  <rect x="636" y="105" width="46" height="40" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="659" y="129" text-anchor="middle" font-size="11.5" fill="#222" font-family="ui-monospace, monospace">L21</text>
+
+  <text x="615" y="170" text-anchor="middle" font-size="10.5" fill="#666">another 22 directions, not the same 22</text>
+
+  <!-- head -->
+  <line x1="740" y1="140" x2="766" y2="140" stroke="#222" stroke-width="1.5"/>
+  <polygon points="768,140 760,135 760,145" fill="#222"/>
+  <rect x="768" y="118" width="64" height="44" rx="8" fill="#f5f5f5" stroke="#222" stroke-width="1.5"/>
+  <text x="800" y="145" text-anchor="middle" font-size="11.5" fill="#222">head</text>
+
+  <!-- same-tensor dashed link between L1 of both passes -->
+  <path d="M 189,145 C 189,235 579,235 579,145" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="384" y="248" text-anchor="middle" font-size="11.5" fill="#7c3aed">same weight tensor, different activation geometry: cos 0.25–0.6 across passes</text>
+
+  <!-- bottom note -->
+  <rect x="150" y="282" width="540" height="44" rx="8" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+  <text x="420" y="300" text-anchor="middle" font-size="12" fill="#333">44 execution steps over 22 shared layers. Weights are shared; the KV cache</text>
+  <text x="420" y="317" text-anchor="middle" font-size="12" fill="#333">is not: each step keeps its own slots. Key everything on execution step.</text>
+</svg>

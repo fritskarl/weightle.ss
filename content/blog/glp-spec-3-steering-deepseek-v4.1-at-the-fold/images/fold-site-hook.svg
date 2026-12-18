@@ -1,0 +1,91 @@
+<svg viewBox="0 0 940 480" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <text x="30" y="32" font-size="16" font-weight="bold" fill="#1a1a1a">The fold site, end to end (DeepSeek V4.1, one decoder layer)</text>
+  <text x="30" y="52" font-size="12" fill="#777777">read left to right, in the order the tensors flow — the control vector enters at step 3</text>
+
+  <!-- feeder above step 3 -->
+  <rect x="420" y="72" width="250" height="42" rx="6" fill="#ffffff" stroke="#c0392b" stroke-dasharray="4 3"/>
+  <text x="434" y="90" font-size="11.5" fill="#c0392b">GLP vector (GGUF, 544 KB)</text>
+  <text x="434" y="105" font-size="10.5" fill="#777777">direction[N] per layer, unit norm, fp32</text>
+  <line x1="545" y1="114" x2="500" y2="140" stroke="#c0392b" stroke-width="1.5"/>
+  <polygon points="498,143 494,135 504,136" fill="#c0392b"/>
+
+  <!-- step 1: inputs -->
+  <circle cx="35" cy="150" r="13" fill="#666666"/>
+  <text x="35" y="154" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="18" y="172" width="170" height="70" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="30" y="192" font-size="12" fill="#1a1a1a">two inputs</text>
+  <text x="30" y="208" font-size="10.5" fill="#777777">pending FFN write</text>
+  <text x="30" y="222" font-size="10.5" fill="#777777">of layer i-1, plus the</text>
+  <text x="30" y="236" font-size="10.5" fill="#777777">hc stream [T, 4, 5120]</text>
+
+  <line x1="188" y1="207" x2="222" y2="207" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="224,207 216,203 216,211" fill="#666666"/>
+
+  <!-- step 2: fold -->
+  <circle cx="250" cy="150" r="13" fill="#666666"/>
+  <text x="250" y="154" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="226" y="172" width="180" height="70" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="238" y="192" font-size="12" font-weight="bold" fill="#1a1a1a">fold — mhc_post</text>
+  <text x="238" y="208" font-size="10.5" fill="#777777">per-token gated mix:</text>
+  <text x="238" y="222" font-size="10.5" fill="#777777">post_mix x write</text>
+  <text x="238" y="236" font-size="10.5" fill="#777777">+ res_mix x stream</text>
+
+  <line x1="406" y1="207" x2="440" y2="207" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="442,207 434,203 434,211" fill="#666666"/>
+
+  <!-- step 3: hook -->
+  <circle cx="466" cy="150" r="13" fill="#c0392b"/>
+  <text x="466" y="154" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="444" y="172" width="200" height="84" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="456" y="192" font-size="12" font-weight="bold" fill="#c0392b">GLP hook — post-fold,</text>
+  <text x="456" y="207" font-size="12" font-weight="bold" fill="#c0392b">pre-Engram</text>
+  <text x="456" y="224" font-size="10.5" fill="#1a1a1a">h = mean over 4 copies</text>
+  <text x="456" y="238" font-size="10.5" fill="#1a1a1a">copy_c -= a*(h.d[N])*d[N]</text>
+  <text x="456" y="252" font-size="10.5" fill="#777777">mean shifts by exactly a*(h.d)d</text>
+
+  <line x1="644" y1="207" x2="678" y2="207" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="680,207 672,203 672,211" fill="#666666"/>
+
+  <!-- step 4: engram -->
+  <circle cx="704" cy="150" r="13" fill="#666666"/>
+  <text x="704" y="154" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="682" y="172" width="150" height="70" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="694" y="192" font-size="12" fill="#1a1a1a">Engram injection</text>
+  <text x="694" y="208" font-size="10.5" fill="#777777">n-gram addressed</text>
+  <text x="694" y="222" font-size="10.5" fill="#777777">memory lookup</text>
+  <text x="694" y="236" font-size="10.5" fill="#777777">(Engram layers only)</text>
+
+  <line x1="832" y1="207" x2="862" y2="207" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="864,207 856,203 856,211" fill="#666666"/>
+
+  <!-- step 5: attention -->
+  <circle cx="884" cy="150" r="13" fill="#666666"/>
+  <text x="884" y="154" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="866" y="172" width="62" height="84" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="872" y="192" font-size="11" fill="#1a1a1a">attn</text>
+  <text x="872" y="208" font-size="10" fill="#c0392b">o_proj</text>
+  <text x="872" y="221" font-size="10" fill="#c0392b">armed:</text>
+  <text x="872" y="234" font-size="10" fill="#777777">same d,</text>
+  <text x="872" y="247" font-size="10" fill="#777777">same a</text>
+
+  <!-- down to step 6 -->
+  <line x1="897" y1="256" x2="897" y2="290" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="897,292 893,284 901,284" fill="#666666"/>
+
+  <!-- step 6: ffn -->
+  <circle cx="884" cy="320" r="13" fill="#666666"/>
+  <text x="884" y="324" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+  <rect x="760" y="338" width="168" height="58" rx="6" fill="#ffffff" stroke="#999999"/>
+  <text x="772" y="358" font-size="12" fill="#1a1a1a">FFN (384 experts + 1)</text>
+  <text x="772" y="374" font-size="10.5" fill="#777777">produces this layer's write</text>
+
+  <!-- dashed return path -->
+  <line x1="760" y1="367" x2="240" y2="367" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="240" y1="367" x2="103" y2="248" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polygon points="100,244 99,254 107,248" fill="#999999"/>
+  <text x="300" y="388" font-size="11.5" fill="#777777">the write waits one layer — it enters the stream at layer i+1's fold, where direction[i] applies</text>
+
+  <!-- footer -->
+  <text x="30" y="440" font-size="11.5" fill="#666666">direction[0] stays invalid: layer 0's write is the embedding, not an FFN write. The last layer folds after the decoder loop.</text>
+  <text x="30" y="458" font-size="11.5" fill="#666666">Spec 3 requires steps 3 and 5 together: a reader that can only do the fold under-doses and must refuse the file.</text>
+</svg>
