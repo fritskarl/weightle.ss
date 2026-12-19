@@ -1,4 +1,14 @@
-{{ if .Draft }}<strong>Draft</strong>{{ end }}
-<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-<span>{{ .Params.author }}</span>
-<span>{{ .ReadingTime }} min read</span>
+<div class="byline">
+  {{ range .GetTerms "author" }}
+    <a class="byline-author" href="{{ .RelPermalink }}" rel="author">
+      {{ partial "author-avatar.html" . }}
+      <span>{{ .Title }}</span>
+    </a>
+  {{ end }}
+  <div class="entry-meta">
+    {{ if .Draft }}<strong>Draft</strong>{{ end }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+    <span>·</span>
+    <span>{{ .ReadingTime }} min read</span>
+  </div>
+</div>

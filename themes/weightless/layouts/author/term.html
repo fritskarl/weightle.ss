@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="wrap journal author-page">
+  <a class="back" href="{{ relref . "/blog" }}">← All posts</a>
+  <header class="author-head">
+    {{ partial "author-avatar.html" . }}
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+      {{ with .Params.links }}
+        <div class="journal-actions">
+          {{ range . }}
+            <a href="{{ .url }}">{{ .name }}{{ if hasPrefix .url "https://" }} <span aria-hidden="true">↗</span>{{ end }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </header>
+  <h2>Posts by {{ .Title }}</h2>
+  <ol class="entries">
+    {{ range .RegularPages.ByDate.Reverse }}
+      <li><a class="entry" href="{{ .RelPermalink }}">
+        <time class="entry-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+        <h3>{{ .Title }}</h3>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a></li>
+    {{ end }}
+  </ol>
+</div>
+{{ end }}

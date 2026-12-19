@@ -1,9 +1,10 @@
 .propaganda-intro { max-width: none; }
-.propaganda-subtitle { margin: 38px 0 16px; font: 400 29px/1.2 var(--serif); letter-spacing: -.025em; }
+.propaganda-subtitle, .flow-heading h3 { font: 400 var(--subheading-size)/1.2 var(--serif); letter-spacing: -.025em; }
+.propaganda-subtitle { margin: 38px 0 16px; }
 .propaganda-comparison .quote-pair { margin-top: 0; }
 #propaganda-results-title + .tbl-wrap { margin-top: 0; }
-.propaganda-caveat { margin-top: 18px; max-width: 90ch; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.propaganda-methodology { margin-top: 22px; border-block: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; }
+.propaganda-caveat { margin-top: 18px; max-width: 90ch; color: var(--muted); font-size: var(--detail-size); }
+.propaganda-methodology { margin-top: 22px; border-block: 1px solid var(--line); color: var(--muted); font-size: var(--detail-size); }
 .propaganda-methodology summary { padding: 16px 0; color: var(--text); cursor: pointer; }
 .propaganda-methodology summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 .propaganda-methodology > div { padding-bottom: 20px; max-width: 90ch; }
@@ -34,8 +35,8 @@
   }
 }
 .flow-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 27px 28px 22px; }
-.flow-heading h3 { margin-top: 8px; font: 400 29px/1.2 var(--serif); letter-spacing: -.025em; }
-.flow-heading p { margin-top: 9px; font-size: 12px; color: var(--muted); }
+.flow-heading h3 { margin-top: 8px; }
+.flow-heading p { margin-top: 9px; font-size: var(--detail-size); color: var(--muted); }
 .flow-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; flex-shrink: 0; font: 11px var(--mono); }
 .flow-legend button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 3px 8px; border: 1px solid transparent; border-radius: 20px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .flow-legend button:hover { border-color: var(--line); }
@@ -78,14 +79,13 @@
 .flow-node:focus-visible .flow-label, .flow-node:hover .flow-label, .flow-node[aria-pressed="true"] .flow-label { fill: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .flow-detail { min-height: 49px; padding: 14px 28px; border-top: 1px solid var(--line); font: 11px/1.7 var(--mono); color: var(--text); }
 .flow-answer-label { font: 9px var(--mono); color: var(--term-success); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
-.refusal-flow figcaption { padding: 15px 28px 20px; font-size: 10px; line-height: 1.8; color: var(--muted); border-top: 1px solid var(--line); }
+.refusal-flow figcaption { padding: 15px 28px 20px; font-size: var(--meta-size); color: var(--muted); border-top: 1px solid var(--line); }
 @media (max-width: 760px) {
   #flow-svg { min-width: 0; }
   .flow-node .flow-label { font-size: 11px; stroke-width: 3px; }
   .flow-column { font-size: 8px; letter-spacing: .06em; }
   .flow-node .flow-sub { font-size: 8px; }
   .flow-heading { display: block; padding: 22px 20px; }
-  .flow-heading h3 { font-size: 26px; }
   .flow-legend { margin-top: 18px; }
   .flow-toolbar { padding: 12px 14px; flex-wrap: wrap; }
   .flow-hint-desktop { display: none; }

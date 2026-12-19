@@ -62,7 +62,7 @@
           can only steer the fold under-doses and must refuse the vector.</p>
       </div>
     </div>
-    <p class="lede" style="font-size:13.5px">Site note, 2026-09-04: on the DSV4 Flash lane the vLLM
+    <p class="lede note">Site note, 2026-09-04: on the DSV4 Flash lane the vLLM
       anchor we had labeled "post-layer residual" actually fires on the layer's pending FFN write,
       before the hyper-connection fold (the runtime defers the fold into the next layer's fused
       kernel), so GLP-29 now ships relabeled <code>hook_point=ffn_out_pre_residual</code> at α=6.0,

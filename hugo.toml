@@ -2,12 +2,16 @@ baseURL = 'https://weightle.ss/'
 title = 'Weightless'
 theme = 'weightless'
 defaultContentLanguage = 'en'
-disableKinds = ['taxonomy', 'term']
+disableKinds = ['taxonomy']
 enableRobotsTXT = true
+
+[taxonomies]
+  author = 'author'
 
 [outputs]
   home = ['html']
   section = ['html', 'rss']
+  term = ['html']
 
 [params]
   repository = 'https://github.com/msuiche/weightle.ss'

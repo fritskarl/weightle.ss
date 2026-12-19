@@ -1,13 +1,9 @@
 .love-page { padding-block: clamp(32px, 4vw, 56px) 72px; }
-.love-page h1 { font: 400 clamp(36px, 4.2vw, 50px)/1.1 var(--serif); letter-spacing: -.035em; }
 .love-mosaic { margin-top: 30px; columns: 4 264px; column-gap: 16px; }
 .love-mosaic .love-card { break-inside: avoid; margin-bottom: 16px; padding: 18px; gap: 14px; }
-.love-mosaic blockquote { font-size: 17px; }
 .love-mosaic .love-author { gap: 10px; }
 .love-mosaic .love-author img { width: 36px; height: 36px; }
-.love-mosaic .love-author strong { font-size: 14px; }
-.love-mosaic :is(.love-author, .love-source) { font-size: 12px; }
-.love-context { color: var(--muted); font: 13px/1.45 var(--sans); }
+.love-context, .love-author, .love-source { color: var(--muted); font: var(--meta-size)/1.5 var(--sans); }
 .love-context + blockquote { margin-top: -6px; }
 a.love-card {
   display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2vw, 26px);
@@ -17,13 +13,12 @@ a.love-card {
 }
 a.love-card:is(:hover, :focus-visible) { border-color: var(--cyan); text-decoration: none; }
 .love-card:focus-visible { outline-offset: -3px; }
-.love-author { display: flex; align-items: center; gap: 12px; color: var(--muted); font: 13px/1.45 var(--sans); }
+.love-author { display: flex; align-items: center; gap: 12px; }
 .love-author img { border-radius: 50%; }
-.love-author strong { display: block; color: var(--text); font-size: 15px; font-weight: 600; }
-.love-card blockquote { font-family: var(--serif); line-height: 1.45; letter-spacing: -.012em; text-wrap: pretty; }
-.love-track blockquote { font-size: 20px; }
+.love-author strong { display: block; color: var(--text); font-size: var(--detail-size); font-weight: 600; }
+.love-card blockquote { font: var(--body-size)/1.45 var(--serif); letter-spacing: -.012em; text-wrap: pretty; }
 .love-photo { width: 100%; height: auto; border-radius: 5px; }
-.love-source { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: auto; color: var(--muted); font: 13px/1.5 var(--sans); }
+.love-source { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: auto; }
 .love-source > span { color: var(--cyan); }
 .love-card:hover .love-source > span, .love-all:hover { text-decoration: underline; }
 .love-all { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: 12px; font: 500 14px var(--sans); text-decoration: none; }
@@ -44,6 +39,5 @@ a.love-card:is(:hover, :focus-visible) { border-color: var(--cyan); text-decorat
   .love-track { --visible: 1; margin-top: 16px; }
   #love .carousel-nav { flex: 1 0 100%; }
   .love-all { margin-right: auto; }
-  .love-track blockquote { font-size: 19px; }
   .love-mosaic { margin-top: 26px; }
 }

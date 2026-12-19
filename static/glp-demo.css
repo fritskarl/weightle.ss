@@ -82,7 +82,7 @@
 .glp-pane-label span { margin-left: auto; letter-spacing: 0; text-transform: none; font-weight: 400; }
 .glp-pane pre {
   min-height: 8em; max-height: 26rem; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-  font: 16px/1.65 var(--sans); color: var(--text); scrollbar-width: thin;
+  font: inherit; color: var(--text); scrollbar-width: thin;
 }
 .glp-thinking { color: var(--muted); font-style: italic; }
 .glp-thinking + .glp-answer { display: block; margin-top: 1em; }
@@ -96,7 +96,7 @@
 .glp-footer a:hover { text-decoration: underline; }
 .glp-spec { border-top: 1px solid var(--line); margin-top: 10px; }
 .glp-spec summary { width: fit-content; margin-top: 6px; }
-.glp-spec-table { table-layout: fixed; font: 14px/1.6 var(--sans); }
+.glp-spec-table { table-layout: fixed; }
 .glp-spec-table td { min-width: 0; padding: 10px 0; vertical-align: top; overflow-wrap: anywhere; }
 .glp-spec-table td:first-child { width: 22%; padding-right: 12px; color: var(--muted); }
 @media (max-width: 720px) {

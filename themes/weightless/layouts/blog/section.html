@@ -2,8 +2,8 @@
 <div class="wrap journal">
   <header class="journal-head">
     <div>
-      <h1>Weightless <em>blog.</em></h1>
-      <p>{{ .Description }}</p>
+      <h1>Weightless blog</h1>
+      <p class="lede">{{ .Description }}</p>
     </div>
     <div class="journal-actions">
       {{ if not site.Params.repositoryPrivate }}
@@ -14,15 +14,13 @@
   </header>
   <ol class="entries">
     {{ range .RegularPages.ByDate.Reverse }}
-      <li>
-        <a class="entry" href="{{ .RelPermalink }}">
-          <div class="entry-meta">{{ partial "byline.html" . }}</div>
-          <div>
-            <h2>{{ .Title }}</h2>
-            <p>{{ .Description }}</p>
-          </div>
-          <span class="entry-arrow" aria-hidden="true">→</span>
+      <li class="entry">
+        {{ partial "byline.html" . }}
+        <a class="entry-story" href="{{ .RelPermalink }}">
+          <h2>{{ .Title }}</h2>
+          <p>{{ .Description }}</p>
         </a>
+        <span class="entry-arrow" aria-hidden="true">→</span>
       </li>
     {{ end }}
   </ol>

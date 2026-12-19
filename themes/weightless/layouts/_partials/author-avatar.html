@@ -1,0 +1,7 @@
+{{- $image := .Resources.Get "avatar.webp" -}}
+{{- with .Params.logo }}{{ $image = resources.Get . }}{{ end -}}
+{{- with $image -}}
+  <img class="author-avatar" src="{{ .RelPermalink }}" alt="" width="48" height="48">
+{{- else -}}
+  <span class="author-avatar" aria-hidden="true">{{ upper (substr .Title 0 1) }}</span>
+{{- end -}}
