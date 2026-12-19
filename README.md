@@ -1,5 +1,7 @@
 # weightle.ss
 
+[![Weightless: Abliteration without the weights. Put your model on GLP.](themes/weightless/assets/social-preview.png)](https://weightle.ss/)
+
 [Weightless](https://weightle.ss/) uses [Hugo](https://gohugo.io/) and the [Weightless theme](themes/weightless/). Blog posts live in [`content/blog/`](content/blog/). The [GLP specification](https://weightle.ss/spec/) comes from [msuiche/weightless](https://github.com/msuiche/weightless/blob/main/docs/spec/GLP.md).
 
 ## Contribute a post

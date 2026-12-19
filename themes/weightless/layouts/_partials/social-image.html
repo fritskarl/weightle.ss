@@ -1,0 +1,7 @@
+{{- $image := resources.Get "social-preview.png" -}}
+{{- with .Params.images -}}
+  {{- $image = $.Resources.Get (index . 0) -}}
+{{- end -}}
+<meta property="og:image" content="{{ $image.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $image.Permalink }}">

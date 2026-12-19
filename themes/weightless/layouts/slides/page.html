@@ -11,6 +11,7 @@
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:description" content="Explore GLP, activation steering and the residual stream with interactive diagrams.">
 <meta property="og:url" content="{{ .Permalink }}">
+{{ partial "social-image.html" . }}
 <link rel="license" href="{{ (.Resources.Get "LICENSES.txt").RelPermalink }}">
 <script>{{ (.Resources.Get "initial-mode.js").Content | safeJS }}</script>
 <style>
