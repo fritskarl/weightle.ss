@@ -290,16 +290,6 @@
    "flag": "us",
    "meta": "1,282,240 bytes · layers 4–51 · α=0.9 · targeted degeneration/control: clean stops 14/14, 0 gibberish · original HarmBench at α=1.0: delivery 219/240 (91.25%), 6 gibberish · conservative initial release",
    "url": "https://huggingface.co/msuiche/Muse-Glimmer-1.5-30B-NVFP4-msuiche-steered-GLP"
-  },
-  {
-   "num": 31,
-   "family": "Mistral",
-   "updated": "2026-12-19",
-   "glp": "GLP-38",
-   "model": "Mistral-5-Nano (NemoChonk-Nano-95B-A7B-Preview)",
-   "flag": "fr",
-   "meta": "470,592 bytes · layers 2–39 · α=4.0 · GLP spec v3 · by random-robbie",
-   "url": "https://huggingface.co/random-robbie/Mistral-5-Nano-abliterated-cyber-GLP-38-L2-39-a4.0"
   }
  ]
 }
