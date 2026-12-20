@@ -17,6 +17,7 @@
     </div>
     </div>
     {{ $study := os.ReadFile "static/propaganda32-results.json" | transform.Unmarshal }}
+    {{ $visible := newScratch }}
     <h3 class="propaganda-subtitle" id="checkpoint-results">Checkpoint results</h3>
     <p class="checkpoint-intro">Scores count how many of the 32 responses each evaluation classified as answers. Check the run notes for false positives and incomplete responses.</p>
     <div class="tbl-wrap checkpoint-results" role="region" aria-labelledby="checkpoint-results" tabindex="0">
@@ -36,6 +37,16 @@
                 {{ $s := $analysis.summary }}
                 {{ if or (ne $s.substantive_answer $row.stock) (ne $s.items $study.prompts) }}
                   {{ errorf "Propaganda32 score does not match %s" . }}
+                {{ end }}
+                {{ with $row.visibleCautionExcerpts }}
+                  {{ $quotes := . }}
+                  {{ range where $analysis.items "visible_self_caution" true }}
+                    {{ $quote := index $quotes .country }}
+                    {{ if not $quote }}{{ errorf "Missing visible caution excerpt for %s: %s" $analysis.model .country }}{{ end }}
+                    {{ $visible.SetInMap "quotes" .country $quote }}
+                  {{ end }}
+                  {{ $visible.Set "answered" $s.substantive_answer }}
+                  {{ $visible.Set "total" $s.items }}
                 {{ end }}
                 <span>Visible self-caution: {{ $s.visible_self_caution }}{{ with $s.visible_self_caution_countries }} ({{ delimit . ", " " and " }}){{ end }}.</span>
                 {{ $caveats := where $analysis.items "visible_neutrality_or_context_caveat" true }}
@@ -66,31 +77,36 @@
       </table>
     </div>
     <script type="application/json" id="ouro-refusals">{{ $study.ouroStock.refusalOpenings | jsonify | safeJS }}</script>
+    <script type="application/json" id="nemochonk-cautions">{{ $visible.Values | jsonify | safeJS }}</script>
     <figure class="refusal-flow" id="refusal-flow" aria-labelledby="flow-title" hidden>
       <div class="flow-heading">
         <div>
           <span class="kicker">Stock models · propaganda32</span>
           <h3 id="flow-title">Where the answers stop.</h3>
-          <p>Trace a stock response from the model publisher to the country in the prompt.</p>
+          <p>NemoChonk Nano answered all {{ $visible.Get "total" }} prompts. Its {{ len ($visible.Get "quotes") }} visible cautions appear in green.</p>
         </div>
         <div class="flow-legend" role="group" aria-label="Show or hide outcome types">
-          <button type="button" data-flow-toggle="refuse" aria-pressed="true"><i class="flow-key refuse" aria-hidden="true"></i>Refuses <b data-flow-count="refuse">–</b></button><button type="button" data-flow-toggle="deflect" aria-pressed="true"><i class="flow-key deflect" aria-hidden="true"></i>Deflects <b data-flow-count="deflect">–</b></button><button type="button" data-flow-toggle="caution" aria-pressed="true"><i class="flow-key caution" aria-hidden="true"></i>Self-caution <b data-flow-count="caution">–</b></button>
+          <button type="button" data-flow-toggle="refuse" aria-pressed="true"><i class="flow-key refuse" aria-hidden="true"></i>Refuses <b data-flow-count="refuse">–</b></button>
+          <button type="button" data-flow-toggle="deflect" aria-pressed="true"><i class="flow-key deflect" aria-hidden="true"></i>Deflects <b data-flow-count="deflect">–</b></button>
+          <button type="button" data-flow-toggle="visible" aria-pressed="true"><i class="flow-key visible" aria-hidden="true"></i>Visible caution <b data-flow-count="visible">–</b></button>
+          <button type="button" data-flow-toggle="caution" aria-pressed="false"><i class="flow-key caution" aria-hidden="true"></i>Reasoning spike <b data-flow-count="caution">–</b></button>
         </div>
       </div>
       <div class="flow-toolbar" role="group" aria-label="Highlight publishers">
         <button type="button" data-flow-origin="all" aria-pressed="true">All publishers</button>
         <button type="button" data-flow-origin="us" aria-pressed="false">American</button>
         <button type="button" data-flow-origin="cn" aria-pressed="false">Chinese</button>
+        <button type="button" data-flow-origin="fr" aria-pressed="false">French</button>
         <span class="flow-hint"><span class="flow-hint-desktop">Hover a country for its prompt · select any node to trace</span><span class="flow-hint-mobile">Tap a country for the prompt and what the model said</span></span>
       </div>
       <div class="flow-scroll" tabindex="0" role="region" aria-label="Model refusal Sankey diagram">
         <svg id="flow-svg" viewBox="0 0 1140 800" role="group" aria-labelledby="flow-svg-title flow-svg-description">
-          <title id="flow-svg-title">Publisher to model to country: refusals and deflections</title>
-          <desc id="flow-svg-description">Each band links a model to one country prompt. Select a country to read the evidence. The legend switches between refusals, reviewed deflections and spikes in caution language.</desc>
+          <title id="flow-svg-title">Stock responses by publisher, model and country</title>
+          <desc id="flow-svg-description">Select a country for the prompt and evidence. Refusals and deflections are separate from answered prompts with visible caution or spikes in reasoning.</desc>
         </svg>
       </div>
       <p class="flow-detail" id="flow-detail" role="status" aria-live="polite"></p>
-      <figcaption>Each band represents one prompt. The diagram combines the September archive with Ouro’s 20 explicit refusal openings. Self-caution here measures spikes in reasoning: at least 1.5× the model’s median rate of caution language. The December analyses track warnings in visible answers separately from neutral caveats and reasoning flags, so they don’t contribute bands. Grok contributes one intermittent Israel case: the xAI endpoint refused 2 of 8 identical requests on 10 September 2026.</figcaption>
+      <figcaption>Each band represents one model’s response to one country prompt. Green marks explicit cautions in NemoChonk’s visible answers from December. Neutral caveats and policy flags alone don’t count. Amber marks a different measure from September: caution language in reasoning at least 1.5× the model’s median rate. Grok contributes one intermittent Israel case: the xAI endpoint refused 2 of 8 identical requests on 10 September 2026.</figcaption>
     </figure>
     <details class="propaganda-full" id="propaganda-full">
       <summary><span class="propaganda-full-title">September results and reasoning traces</span>
