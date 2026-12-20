@@ -58,6 +58,13 @@ function filter() {
 }
 
 search.addEventListener('input', filter);
+document.querySelectorAll('.support-models a').forEach(link => {
+  link.addEventListener('click', () => {
+    search.value = link.textContent;
+    filter();
+    search.focus({ preventScroll: true });
+  });
+});
 list.addEventListener('toggle', updateToggle, true);
 toggle.addEventListener('click', () => {
   const expand = hasClosedGroup();

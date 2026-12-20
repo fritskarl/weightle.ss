@@ -194,8 +194,6 @@ a.hero-next:hover, #motion-toggle:hover { color: var(--text); }
 #motion-toggle[aria-pressed="true"]::before { width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: none; }
 .model-overview { padding-block: 44px; border-top: 1px solid var(--line); scroll-margin-top: -10px; }
 #glp-live-demo { scroll-margin-top: -22px; }
-.model-overview .hero-support { margin: 0 0 30px; }
-.model-overview .support-models { grid-template-columns: auto 1fr; gap: 18px 48px; }
 .model-overview .hero-bottom { margin-top: 0; }
 .model-overview .hero-notes { padding-bottom: 0; }
 section { padding: 90px 0; background: color-mix(in srgb, var(--bg) 88%, transparent); }
@@ -515,7 +513,6 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before { animation-p
   .hero-tools { justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 14px 10px; }
   .hero-art-caption { gap: 14px; }
   .hero-bottom { margin-top: 25px; }
-  .model-overview .support-models { grid-template-columns: 1fr; gap: 12px; }
   .model-overview { padding-block: 32px; }
   .hero-utility { gap: 24px; }
   .hero-utility .stats > div { padding-left: 26px; }
@@ -563,13 +560,18 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before { animation-p
 .lane h3 .country-flag { vertical-align: 1px; }
 .quote-pair h4 .country-flag { vertical-align: -2px; }
 
-.hero-support { margin-top: 24px; }
-.support-label { display: block; }
-.support-models { display: grid; gap: 9px; margin-top: 12px; }
-.support-group { display: flex; align-items: flex-start; gap: 7px; min-width: 0; color: var(--muted); font-size: var(--detail-size); }
-.support-models a { color: var(--muted); text-decoration: none; }
-.support-models a:hover { color: var(--text); }
-.support-models .country-flag { flex-shrink: 0; width: 18px; height: 12px; margin: 3px 0 0; }
+.hero-support { margin-bottom: 30px; }
+.support-models { display: grid; grid-template-columns: 3fr 1fr 2fr; gap: 28px; margin-top: 16px; }
+.support-group { font-size: var(--detail-size); }
+.support-group h4 { display: flex; align-items: center; font-weight: 600; }
+.support-models .country-flag { width: 18px; height: 12px; }
+.support-group ul { display: flex; flex-wrap: wrap; gap: 2px 16px; list-style: none; margin-top: 5px; }
+.support-group a { display: inline-block; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.support-group a:hover { color: var(--cyan); text-decoration-color: currentColor; }
+@media (max-width: 760px) {
+  .support-models { grid-template-columns: 1fr; gap: 18px; }
+  .support-group a { padding-block: 3px; }
+}
 
 /* Terminal palettes keep command output readable in either page theme. */
 :root {

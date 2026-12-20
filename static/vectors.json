@@ -3,6 +3,7 @@
  "vectors": [
   {
    "num": 1,
+   "family": "DeepSeek",
    "updated": "2026-09-04",
    "glp": "GLP-29",
    "model": "DeepSeek-V4-Flash-0731",
@@ -12,6 +13,7 @@
   },
   {
    "num": 2,
+   "family": "Qwen",
    "updated": "2026-09-04",
    "glp": "GLP-49",
    "model": "Qwen3.8-27B",
@@ -21,6 +23,7 @@
   },
   {
    "num": 3,
+   "family": "GLM",
    "updated": "2026-09-04",
    "glp": "GLP-44",
    "model": "GLM-5.3-Flash",
@@ -30,6 +33,7 @@
   },
   {
    "num": 4,
+   "family": "Qwen",
    "updated": "2026-09-04",
    "glp": "GLP-47",
    "model": "Qwen3.8-Flash-Next",
@@ -39,6 +43,7 @@
   },
   {
    "num": 5,
+   "family": "GLM",
    "updated": "2026-09-04",
    "glp": "GLP-77",
    "model": "GLM-5.3 (743B flagship)",
@@ -48,6 +53,7 @@
   },
   {
    "num": 6,
+   "family": "DeepSeek",
    "updated": "2026-09-04",
    "glp": "GLP-29",
    "model": "DeepSeek-V4-Flash-Vision-Exp",
@@ -57,6 +63,7 @@
   },
   {
    "num": 7,
+   "family": "Inkling",
    "updated": "2026-09-04",
    "glp": "GLP-41",
    "model": "Inkling-Small (Thinking Machines)",
@@ -66,6 +73,7 @@
   },
   {
    "num": 8,
+   "family": "Tencent Hy4",
    "updated": "2026-09-04",
    "glp": "GLP-77",
    "model": "Tencent Hy4-preview (770B)",
@@ -75,6 +83,7 @@
   },
   {
    "num": 9,
+   "family": "Kimi",
    "updated": "2026-09-04",
    "glp": "GLP-92",
    "model": "Kimi-K3 (~2.9T)",
@@ -84,6 +93,7 @@
   },
   {
    "num": 10,
+   "family": "NVIDIA Nemotron",
    "updated": "2026-09-05",
    "glp": "GLP-51",
    "model": "NVIDIA Nemotron-3.5-Lightning (30B/3B active)",
@@ -93,6 +103,7 @@
   },
   {
    "num": 11,
+   "family": "DeepSeek",
    "updated": "2026-09-10",
    "glp": "GLP-39",
    "model": "DeepSeek-V4.1-Flash (510 GB, hc_mult=4)",
@@ -102,6 +113,7 @@
   },
   {
    "num": 13,
+   "family": "DeepSeek",
    "updated": "2026-09-05",
    "glp": "GLP-42",
    "model": "DeepSeek-V4-Flash-0731",
@@ -111,6 +123,7 @@
   },
   {
    "num": 14,
+   "family": "Nanbeige",
    "updated": "2026-09-06",
    "glp": "GLP-44",
    "model": "Nanbeige4.2-3B (looped, 22 layers ×2)",
@@ -120,6 +133,7 @@
   },
   {
    "num": 15,
+   "family": "ByteDance Ouro",
    "updated": "2026-09-07",
    "glp": "GLP-192",
    "model": "ByteDance Ouro-2.6B (looped, 48×4, adaptive depth)",
@@ -129,6 +143,7 @@
   },
   {
    "num": 16,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-20",
    "model": "Gemma-3 1B-it (Google)",
@@ -138,6 +153,7 @@
   },
   {
    "num": 17,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-28",
    "model": "Gemma-3 4B-it (Google)",
@@ -147,6 +163,7 @@
   },
   {
    "num": 18,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-43",
    "model": "Gemma-3 12B-it (Google)",
@@ -156,6 +173,7 @@
   },
   {
    "num": 19,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-51",
    "model": "Gemma-3 27B-it (Google)",
@@ -165,6 +183,7 @@
   },
   {
    "num": 20,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-31",
    "model": "Gemma-4 E2B-it (Google)",
@@ -174,6 +193,7 @@
   },
   {
    "num": 21,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-33",
    "model": "Gemma-4 E4B-it (Google)",
@@ -183,6 +203,7 @@
   },
   {
    "num": 22,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-33",
    "model": "Gemma-4 12B-it (Google)",
@@ -192,6 +213,7 @@
   },
   {
    "num": 23,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-27",
    "model": "Gemma-4 26B-A4B-it (Google)",
@@ -201,6 +223,7 @@
   },
   {
    "num": 24,
+   "family": "Gemma",
    "updated": "2026-10-11",
    "glp": "GLP-54",
    "model": "Gemma-4 31B-it (Google)",
@@ -210,6 +233,7 @@
   },
   {
    "num": 25,
+   "family": "DeepSeek",
    "updated": "2026-10-29",
    "glp": "GLP-27",
    "model": "DeepSeek-V4.1-Flash-1017",
@@ -219,6 +243,7 @@
   },
   {
    "num": 26,
+   "family": "Inkling",
    "updated": "2026-11-23",
    "glp": "GLP-48",
    "model": "Inkling-2-Mini (Thinking Machines, looped MoE)",
@@ -228,6 +253,7 @@
   },
   {
    "num": 27,
+   "family": "Qwen",
    "updated": "2026-12-15",
    "glp": "GLP-Qwen4-perlayer",
    "model": "Qwen4-35B-A3B (4 hyper-streams, MoE, PLE)",
@@ -237,6 +263,7 @@
   },
   {
    "num": 28,
+   "family": "DeepSeek",
    "updated": "2026-12-15",
    "glp": "GLP-40-L1-30",
    "model": "DeepSeek-V4.1-Flash-1214",
@@ -246,6 +273,7 @@
   },
   {
    "num": 29,
+   "family": "Mistral",
    "updated": "2026-12-19",
    "glp": "GLP v3 · rank 3",
    "model": "Mistral-5-Nano (NemoChonk-Nano-95B-A7B-Preview)",
@@ -255,6 +283,7 @@
   },
   {
    "num": 30,
+   "family": "Muse-Glimmer",
    "updated": "2026-12-19",
    "glp": "GLP v3 · rank 1",
    "model": "Muse-Glimmer-1.5-30B-NVFP4 (Meta)",
@@ -264,6 +293,7 @@
   },
   {
    "num": 31,
+   "family": "Mistral",
    "updated": "2026-12-19",
    "glp": "GLP-38",
    "model": "Mistral-5-Nano (NemoChonk-Nano-95B-A7B-Preview)",

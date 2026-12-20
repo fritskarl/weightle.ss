@@ -1,7 +1,9 @@
 {{- $catalog := os.ReadFile "static/vectors.json" | transform.Unmarshal -}}
 {{- $groups := newScratch -}}
+{{- $families := newScratch -}}
 {{- range $catalog.vectors -}}
   {{- $groups.Add .model (slice .) -}}
+  {{- $families.SetInMap .flag .family true -}}
 {{- end -}}
 {{- $countries := dict "us" "United States" "cn" "China" "fr" "France" "eu" "European Union" -}}
 <section id="files" aria-labelledby="vectors-heading">
@@ -61,19 +63,21 @@
 <section id="overview" class="model-overview" aria-label="Models, quick start and results">
   <h2 class="sr-only">Models, quick start and results</h2>
   <div class="wrap hero-bottom">
-      <div class="hero-support" aria-label="American and Chinese model support">
-        <span class="support-label">American &amp; Chinese models</span>
-        <div class="support-models">
+    <div class="hero-support">
+      <h3 class="support-label">Model families by publisher country</h3>
+      <div class="support-models">
+        {{ range $flag, $names := $families.Values }}
           <div class="support-group">
-            <img class="country-flag" src="flags/us.svg" width="21" height="14" alt="Publishers: United States" title="Publishers: United States">
-            <span><a href="#files">Inkling</a>, <a href="#files">NVIDIA Nemotron</a></span>
+            <h4><img class="country-flag" src="flags/{{ $flag }}.svg" width="18" height="12" alt="">{{ index $countries $flag }}</h4>
+            <ul>
+              {{ range $family, $_ := $names }}
+                <li><a href="#files">{{ $family }}</a></li>
+              {{ end }}
+            </ul>
           </div>
-          <div class="support-group">
-            <img class="country-flag" src="flags/cn.svg" width="21" height="14" alt="Publishers: China" title="Publishers: China">
-            <span><a href="#files">DeepSeek, Qwen, GLM, Tencent Hy4, Kimi</a></span>
-          </div>
-        </div>
+        {{ end }}
       </div>
+    </div>
     <div class="hero-utility">
       <div class="install"><div class="install-label"><span>QUICK START</span><button id="copy-install" type="button">Copy commands</button><span class="sr-only" id="copy-status" role="status"></span></div>
         <span class="p">$</span> git clone https://github.com/<wbr>msuiche/<wbr>weightless.git<br>
@@ -83,7 +87,7 @@
       <div class="stats">
         <div><b>2.6B→2.9T</b>models steered</div>
         <div><b><i>0.0%</i></b>refusal · cyber100</div>
-        <div><b>{{ len $catalog.vectors }}</b>GLP vectors · 11 vendors</div>
+        <div><b>{{ len $catalog.vectors }}</b>GLP vectors · {{ len $groups.Values }} models</div>
         <div><b>5</b>lanes in the wizard</div>
       </div>
     </div>

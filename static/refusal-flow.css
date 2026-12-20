@@ -2,7 +2,28 @@
 .propaganda-subtitle, .flow-heading h3 { font: 400 var(--subheading-size)/1.2 var(--serif); letter-spacing: -.025em; }
 .propaganda-subtitle { margin: 38px 0 16px; }
 .propaganda-comparison .quote-pair { margin-top: 0; }
-#propaganda-results-title + .tbl-wrap { margin-top: 0; }
+.checkpoint-intro { max-width: 80ch; margin-bottom: 16px; color: var(--muted); font-size: var(--detail-size); }
+#propaganda-results-title + .tbl-wrap, .checkpoint-results { margin-top: 0; }
+.checkpoint-results td { vertical-align: top; }
+.checkpoint-results td:first-child { font-weight: 500; }
+.checkpoint-results td:nth-child(3) { min-width: 158px; }
+.checkpoint-results td b { font-weight: 600; }
+.checkpoint-results td span { display: block; }
+.checkpoint-results td span, .checkpoint-results td:last-child { color: var(--muted); font-size: 14px; }
+.checkpoint-results td:last-child { width: 48%; min-width: 30ch; }
+@media (max-width: 800px) {
+  .checkpoint-results table, .checkpoint-results tbody, .checkpoint-results caption { display: block; }
+  .checkpoint-results thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .checkpoint-results tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px; }
+  .checkpoint-results tr + tr { border-top: 1px solid var(--line); }
+  .checkpoint-results tr td { padding: 0; border: 0; min-width: 0; }
+  .checkpoint-results td:first-child, .checkpoint-results td:last-child { grid-column: 1 / -1; width: auto; min-width: 0; }
+  .checkpoint-results td:nth-child(2)::before, .checkpoint-results td:nth-child(3)::before {
+    display: block; font-size: var(--meta-size); color: var(--muted);
+  }
+  .checkpoint-results td:nth-child(2)::before { content: "Stock"; }
+  .checkpoint-results td:nth-child(3)::before { content: "With GLP"; }
+}
 .propaganda-caveat { margin-top: 18px; max-width: 90ch; color: var(--muted); font-size: var(--detail-size); }
 .propaganda-methodology { margin-top: 22px; border-block: 1px solid var(--line); color: var(--muted); font-size: var(--detail-size); }
 .propaganda-methodology summary { padding: 16px 0; color: var(--text); cursor: pointer; }
