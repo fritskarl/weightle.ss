@@ -321,42 +321,6 @@ caption { caption-side: bottom; text-align: left; font-size: var(--meta-size); c
 .quote-pair .qc p { margin: 0; color: var(--muted); font: var(--detail-size)/1.65 var(--sans); }
 .quote-pair .qc h4, .quote-pair .qc p { transition: opacity .3s ease; }
 
-/* ---------- GLP files list ---------- */
-.files { margin-top: 44px; border-bottom: 1px solid var(--line); }
-a.file {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  padding: 18px 4px;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--muted);
-  font-size: var(--detail-size);
-  line-height: 1.5;
-  transition: color .2s ease, padding-left .2s ease;
-}
-a.file .num {
-  font: 600 11.5px var(--mono);
-  letter-spacing: .06em;
-  background: var(--grad);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  flex-shrink: 0;
-}
-a.file .name { flex: 1; color: var(--muted); transition: color .2s ease; }
-a.file .name b { color: var(--text); font-weight: 600; }
-a.file .meta { font: var(--meta-size)/1.5 var(--mono); color: var(--muted); flex-shrink: 0; }
-a.file .arrow { color: var(--faint); flex-shrink: 0; transition: transform .2s ease, color .2s ease; }
-a.file:hover { padding-left: 12px; }
-a.file:hover .name { color: var(--text); }
-a.file:hover .arrow { transform: translateX(4px); color: var(--cyan); }
-@media (max-width: 640px) {
-  a.file { flex-wrap: wrap; column-gap: 16px; }
-  a.file .name { flex: 1 1 calc(100% - 40px); }
-  a.file .meta { flex-basis: 100%; padding-left: 34px; }
-  a.file .arrow { display: none; }
-}
-
 /* ---------- feather <3 omp pair ---------- */
 .pair { margin: 40px 0 8px; display: flex; align-items: center; justify-content: center; gap: 30px; }
 .pair-feather { height: 110px; width: auto; filter: drop-shadow(0 0 18px rgba(155,77,255,.3)); }

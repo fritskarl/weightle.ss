@@ -1,18 +1,55 @@
-<section id="files">
+{{- $catalog := os.ReadFile "static/vectors.json" | transform.Unmarshal -}}
+{{- $groups := newScratch -}}
+{{- range $catalog.vectors -}}
+  {{- $groups.Add .model (slice .) -}}
+{{- end -}}
+{{- $countries := dict "us" "United States" "cn" "China" "fr" "France" "eu" "European Union" -}}
+<section id="files" aria-labelledby="vectors-heading">
   <div class="wrap">
-    <h2 class="display">Find a vector for your model</h2>
-    <p class="lede">Select your model’s checkpoint to download its GLP file from Hugging Face. The steering vectors and metadata take up just a few megabytes.</p>
-    <div class="files">
-      <!-- Rendered client-side from vectors.json by render-vectors.js.
-           The JSON is the source of truth: add a vector there, not here. -->
-      <div id="vector-list"></div>
+    <h2 class="display" id="vectors-heading">Find a vector for your model</h2>
+    <p class="lede">Choose your checkpoint, then open a GLP file on Hugging Face.</p>
+    <div class="vector-tools" hidden>
+      <label class="vector-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="Search models or GLP files" aria-label="Search models or GLP files" aria-controls="vector-list">
+      </label>
+      <span role="status"></span>
+      <button type="button" aria-controls="vector-list">Expand all</button>
     </div>
-    <p class="lede note">All repos are access-gated on Hugging Face, you accept the
-      Responsible Use Agreement once, then the file downloads like anything else.</p>
-    <p class="lede note">Every vector ships with its calibration ladder, because
-      the ladder is the product: the direction removes more than refusal (termination, verdict
-      discipline, geography, measured, not assumed), and α is how much of the bundle you remove.
-      The dose makes the poison. Full scoreboards and the propaganda/verdict studies:
+    <div id="vector-list">
+      {{ range $model, $files := $groups.Values }}
+        {{ $first := index $files 0 }}
+        {{ $name := split $model " (" }}
+        <details class="vector-group"{{ if gt (len $files) 1 }} open{{ end }}>
+          <summary>
+            <img class="country-flag" src="flags/{{ $first.flag }}.svg" width="21" height="14" alt="Publisher: {{ index $countries $first.flag }}">
+            <span class="vector-model">{{ index $name 0 }}{{ if gt (len $name) 1 }} <span>{{ strings.TrimSuffix ")" (index $name 1) }}</span>{{ end }}</span>
+            <span class="vector-count">{{ len $files }} {{ if eq (len $files) 1 }}file{{ else }}files{{ end }}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          {{ range $files }}
+            {{ $parts := split .meta " · " }}
+            <a class="vector-file" href="{{ .url }}">
+              <span class="vector-id">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 1h6l5 5v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1ZM9 1v5h5M5 10h6m-6 3h4"/></svg>
+                <span><span class="sr-only">{{ $model }}: </span>{{ .glp }}</span>
+              </span>
+              <span class="vector-meta">{{ delimit (after 1 $parts) " · " }}</span>
+              <span class="vector-info">
+                <span class="vector-size">{{ index $parts 0 }}</span>
+                <time datetime="{{ .updated }}" title="File last updated (UTC)"><span class="sr-only">Updated </span>{{ time.Format "2 Jan 2006" .updated }}</time>
+              </span>
+              <svg class="vector-out" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          {{ end }}
+        </details>
+      {{ end }}
+      <p class="vector-empty" hidden>No matching files. Try a model name or a GLP number.</p>
+    </div>
+    <p class="lede note">For gated repositories, accept the publisher’s terms on Hugging Face before downloading.</p>
+    <p class="lede note">Check each vector’s model card for calibration results. Changing α can affect
+      termination, verdict discipline and geographic bias as well as refusal.
+      Full scoreboards and the propaganda/verdict studies:
       <a href="https://github.com/msuiche/weightless/blob/main/BENCHMARK.md" style="color:var(--cyan)">BENCHMARK.md</a>.
       Also new: <a href="https://huggingface.co/msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40" style="color:var(--cyan)">DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40</a> –
       the first GLP for the 1214 checkpoint (spec v3, corrected L1–30 span, α=1.0: refusal C26/R5, cyber C30/R0, propaganda C32/R0, zero Chinese-token leakage with thinking on).
@@ -46,7 +83,7 @@
       <div class="stats">
         <div><b>2.6B→2.9T</b>models steered</div>
         <div><b><i>0.0%</i></b>refusal · cyber100</div>
-        <div><b>30</b>GLP vectors · 11 vendors</div>
+        <div><b>{{ len $catalog.vectors }}</b>GLP vectors · 11 vendors</div>
         <div><b>5</b>lanes in the wizard</div>
       </div>
     </div>
