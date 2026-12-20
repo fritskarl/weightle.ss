@@ -11,6 +11,8 @@
 .checkpoint-results td span { display: block; }
 .checkpoint-results td span, .checkpoint-results td:last-child { color: var(--muted); font-size: 14px; }
 .checkpoint-results td:last-child { width: 48%; min-width: 30ch; }
+.checkpoint-results summary { cursor: pointer; color: var(--cyan); }
+.checkpoint-results .checkpoint-sources { margin-top: 6px; font-size: var(--meta-size); }
 @media (max-width: 800px) {
   .checkpoint-results table, .checkpoint-results tbody, .checkpoint-results caption { display: block; }
   .checkpoint-results thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
