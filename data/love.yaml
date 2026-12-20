@@ -38,6 +38,14 @@
   date: '2026-12-17'
   quote: 'Some very interesting stuff is cooking for the local AI community, stay tuned!'
 
+- name: Haki0x
+  handle: Haki0x
+  id: '2133637402463969351'
+  date: '2026-12-17'
+  quote: 'What if you could abliterate a 35B model without modifying a single weight?'
+  more: "I've been experimenting with Weightless, a project by Matt Suiche, and I'm currently trying to bring this approach to my own Basalt build with Qwen4-35B-A3B."
+  photo: 'Haki0x’s animation compares editing transformer weights before inference with applying a GLP projection after the feed-forward layer.'
+
 - name: Daniel Cuthbert
   handle: dcuthbert
   id: '2115485505685016682'
@@ -75,6 +83,20 @@
   lang: ja
   quote: 'GLP v4！1214で使えるの楽しみすぎる！！🔥'
 
+- name: Mirdong
+  handle: miirdong
+  id: '2133002233092649277'
+  date: '2026-12-16'
+  lang: ko
+  quote: '@wowhit55 덧붙이자면, ds41f는 ablit or uncensored까지는 아니어도 거절 반응이 조향된 버전(weightless GLP) 을 "동시" 서빙 합니다. 지금은 1214에 맞는 GLP가 작업 중입니다'
+
+- name: corpusist
+  handle: wowhit55
+  id: '2133004592862675277'
+  date: '2026-12-16'
+  lang: ko
+  quote: '@miirdong 오 좋은 정보 감사합니다! 1214용 GLP 나오면 역사나 민감 사료 다룰 때도 훨씬 편해지겠네요.'
+
 - name: Herlon Aguiar
   handle: mxfp0
   id: '2130121276794585279'
@@ -88,6 +110,13 @@
   date: '2026-12-09'
   context: 'Asking Christopher Owen about DeepSeek on four DGX Sparks'
   quote: 'Damn nice work. Can you do a 1017 uncensored version?'
+
+- name: Random Robbie
+  handle: Random_Robbie
+  id: '2134423517823135980'
+  date: '2026-12-19'
+  context: 'Sharing a Mistral-5-Nano GLP-38 vector on Hugging Face'
+  photo: 'Hugging Face link preview for random-robbie’s Mistral-5-Nano GLP-38, layers 2–39, α=4.0.'
 
 - name: Md Ismail Šojal
   handle: 0x0SojalSec
